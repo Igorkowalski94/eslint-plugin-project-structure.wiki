@@ -113,7 +113,7 @@ export default tseslint.config(
         },
       ],
     },
-  },
+  }
 );
 ```
 
@@ -259,11 +259,11 @@ This way, you can ignore specific folders/files:
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}",
-        },
-      ],
-    },
-  ],
+          "format": "{SNAKE_CASE}"
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -278,9 +278,9 @@ This way, you can ignore specific folders/files:
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}",
-        },
-      ],
+          "format": "{SNAKE_CASE}"
+        }
+      ]
     },
     // File rule with "**/*.consts.ts" will not be taken into account because file rule with "*" meets the condition.
     {
@@ -288,11 +288,11 @@ This way, you can ignore specific folders/files:
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{snake_case}",
-        },
-      ],
-    },
-  ],
+          "format": "{snake_case}"
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -305,20 +305,20 @@ This way, you can ignore specific folders/files:
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{snake_case}",
-        },
-      ],
+          "format": "{snake_case}"
+        }
+      ]
     },
     {
       "filePattern": "*",
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}",
-        },
-      ],
-    },
-  ],
+          "format": "{SNAKE_CASE}"
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -330,9 +330,9 @@ This way, you can ignore specific folders/files:
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}",
-        },
-      ],
+          "format": "{SNAKE_CASE}"
+        }
+      ]
     },
     // File rule with "**/*.consts.ts" will be taken into account because file rule with ["*", "!(**/*.consts.ts)"] ignores "**/*.consts.ts" pattern.
     {
@@ -340,11 +340,11 @@ This way, you can ignore specific folders/files:
       "fileRootRules": [
         {
           "selector": "variable",
-          "format": "{snake_case}",
-        },
-      ],
-    },
-  ],
+          "format": "{snake_case}"
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -372,18 +372,18 @@ There are two types of notations available:
   "fileExportsRules": {
     "allowOnlySpecifiedSelectors": true,
     "errors": {},
-    "rules": [],
+    "rules": []
   },
   "fileRootRules": {
     "allowOnlySpecifiedSelectors": true,
     "errors": {},
-    "rules": [],
+    "rules": []
   },
   "fileRules": {
     "allowOnlySpecifiedSelectors": true,
     "errors": {},
-    "rules": [],
-  },
+    "rules": []
+  }
 }
 ```
 
@@ -392,7 +392,7 @@ There are two types of notations available:
   "filePattern": "*",
   "fileExportsRules": [],
   "fileRootRules": [],
-  "fileRules": [],
+  "fileRules": []
 }
 ```
 
@@ -405,8 +405,8 @@ With `allowOnlySpecifiedSelectors`, you can prohibit the use of selectors that y
   "filePattern": "*",
   "fileRules": {
     "allowOnlySpecifiedSelectors": true,
-    "rules": [],
-  },
+    "rules": []
+  }
 }
 ```
 
@@ -428,10 +428,10 @@ Available only when [allowOnlySpecifiedSelectors](#allow-only-specified-selector
       "class": "...",
       "function": "...",
       "interface": "...",
-      "type": "...",
+      "type": "..."
     },
-    "rules": [],
-  },
+    "rules": []
+  }
 }
 ```
 
@@ -454,8 +454,8 @@ Available selectors:<br>
   "filePattern": "**/*.tsx",
   "fileRules": [
     { "selector": ["function", "arrowFunction"] },
-    { "selector": "variable" },
-  ],
+    { "selector": "variable" }
+  ]
 }
 ```
 
@@ -473,9 +473,9 @@ Useful if you use prefixes in your filenames and don't want them to be part of t
     {
       "selector": "arrowFunction",
       "filenamePartsToRemove": [".react"], // ComponentName.react.tsx => ComponentName.tsx
-      "format": "{FileName}", // const ComponentName = () => {}
-    },
-  ],
+      "format": "{FileName}" // const ComponentName = () => {}
+    }
+  ]
 }
 ```
 
@@ -498,14 +498,14 @@ The following improvements are automatically added to the regular expression:
     {
       "selector": "arrowFunction",
       // Arrow functions in .tsx files should meet camelCase or PascalCase.
-      "format": ["{camelCase}", "{PascalCase}"],
+      "format": ["{camelCase}", "{PascalCase}"]
     },
     {
       "selector": "variable",
       // Variables in .tsx files should meet SNAKE_CASE.
-      "format": "{SNAKE_CASE}",
-    },
-  ],
+      "format": "{SNAKE_CASE}"
+    }
+  ]
 }
 ```
 
@@ -521,8 +521,8 @@ You can freely mix regex parameters together see [example](#regex-parameters-mix
     "yourRegexParameter": "(Regex logic)",
     "camelCase": "(Regex logic)", // Override built-in camelCase.
     "fileName": "(Regex logic)", // Overwriting will be ignored.
-    "FileName": "(Regex logic)", // Overwriting will be ignored.
-  },
+    "FileName": "(Regex logic)" // Overwriting will be ignored.
+  }
 }
 ```
 
