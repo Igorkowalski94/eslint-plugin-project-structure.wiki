@@ -41,7 +41,7 @@ Leave a ⭐ and share the link with your friends.<br>
 
 ## 📚 Documentation
 
-- [Migration guide to 2.3.0](https://github.com/Igorkowalski94/eslint-plugin-project-structure/blob/main/documentation/migration-to-2.3.0.md)
+- [Migration guide to 2.3.0](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/Migration-guide-to-2.3.0)
 - [project-structure/independent-modules](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bindependent%E2%80%91modules#root)
 - [project-structure/naming-rules](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bnaming%E2%80%91rules#root)
 
@@ -152,13 +152,13 @@ export default tseslint.config(
         },
       ],
     },
-  },
+  }
 );
 ```
 
 ### Step 2
 
-Create a `folderStructure.mjs` in the root of your project.<br>
+Create a `folderStructure.mjs` in the root of your project.
 
 > [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
@@ -401,7 +401,7 @@ In `enforceExistence`, the following references are available:
   "structure": {
     // If root directory exists.
     "enforceExistence": [
-      "src", // ./src must exist.
+      "src" // ./src must exist.
     ],
     "children": [
       { "name": "*" },
@@ -416,13 +416,13 @@ In `enforceExistence`, the following references are available:
             "enforceExistence": [
               "{NodeName}.test.tsx", // ./src/ComponentName.test.tsx must exist.
               "stories/{nodeName}.stories.tsx", // ./src/stories/componentName.stories.tsx must exist.
-              "../cats.ts", // ./cats.ts must exist.
-            ],
-          },
-        ],
-      },
-    ],
-  },
+              "../cats.ts" // ./cats.ts must exist.
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
@@ -434,7 +434,8 @@ A reference to your reusable rule.
 { "ruleId": "yourReusableRule" }
 ```
 
-You can use it with other keys like [name](#name) and [children](#children) but remember that they will **override** the keys from your reusable rule.<br>
+You can use it with other keys like [name](#name) and [children](#children) but remember that they will **override** the keys from your reusable rule.
+
 This is useful if you want to get rid of a lot of repetition in your structure, for example, `folders` have different [name](#name), but the same [children](#children).
 
 ```
@@ -466,49 +467,51 @@ This is useful if you want to get rid of a lot of repetition in your structure, 
       "children": [
         {
           "name": "folder1",
-          "children": [{ "name": "{PascalCase}", "ruleId": "shared_children" }],
+          "children": [{ "name": "{PascalCase}", "ruleId": "shared_children" }]
         },
         {
           "name": "folder2",
           "children": [
             {
               "name": "(subFolder1|subFolder2)",
-              "ruleId": "shared_children",
-            },
-          ],
-        },
-      ],
-    },
+              "ruleId": "shared_children"
+            }
+          ]
+        }
+      ]
+    }
   ],
   "rules": {
     "shared_children": {
-      "children": [
-        { "name": "{PascalCase}.tsx" },
-        { "name": "{camelCase}.ts" },
-      ],
-    },
-  },
+      "children": [{ "name": "{PascalCase}.tsx" }, { "name": "{camelCase}.ts" }]
+    }
+  }
 }
 ```
 
 ### `rules?: Record<string, Rule>` <a id="rules"></a>
 
-A place where you can add your reusable rules. This is useful when you want to avoid a lot of repetition in your [structure](#structure) or use [folder recursion](#folder-recursion) feature.<br>
+A place where you can add your reusable rules.
+
+This is useful when you want to avoid a lot of repetition in your [structure](#structure) or use [folder recursion](#folder-recursion) feature.
+
 The key in the object will correspond to [ruleId](#ruleid), which you can then use in many places.
 
 ```jsonc
 {
   "rules": {
-    "yourReusableRule": { "name": "ComponentName", "children": [] },
-  },
+    "yourReusableRule": { "name": "ComponentName", "children": [] }
+  }
 }
 ```
 
 ### Folder recursion
 
-You can easily create recursions when you refer to the same [ruleId](#ruleid) that your rule has.<br>
-Let's assume you want all files in the `src` folder to follow `{PascalCase}` with any file extension, and all folders to follow `{camelCase}`.<br>
-In this case, the recursion will look like this:<br>
+You can easily create recursions when you refer to the same [ruleId](#ruleid) that your rule has.
+
+Let's assume you want all files in the `src` folder to follow `{PascalCase}` with any file extension, and all folders to follow `{camelCase}`.
+
+In this case, the recursion will look like this:
 
 ```
 .
@@ -535,9 +538,9 @@ In this case, the recursion will look like this:<br>
   "rules": {
     "folderRule": {
       "name": "{camelCase}",
-      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }],
-    },
-  },
+      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }]
+    }
+  }
 }
 ```
 
@@ -568,8 +571,8 @@ The structure of your project and its rules.
     // Allow any files in the root of your project, like package.json, eslint.config.mjs, etc.
     // You can add rules for them separately.
     // You can also add exceptions like this: "(?!folderStructure)*".
-    { "name": "*" },
-  ],
+    { "name": "*" }
+  ]
 }
 ```
 
@@ -586,16 +589,18 @@ or
       // Allow any files in the root of your project, like package.json, eslint.config.mjs, etc.
       // You can add rules for them separately.
       // You can also add exceptions like this: "(?!folderStructure)*".
-      { "name": "*" },
-    ],
-  },
+      { "name": "*" }
+    ]
+  }
 }
 ```
 
 ### `regexParameters?: Record<string, string>` <a id="regex-parameters"></a>
 
-A place where you can add your own regex parameters.<br>
-You can use [built-in regex parameters](#built-in-regex-parameters). You can overwrite them with your logic, exceptions are folder name references overwriting them will be ignored.<br>
+A place where you can add your own regex parameters.
+
+You can use [built-in regex parameters](#built-in-regex-parameters). You can overwrite them with your logic, exceptions are folder name references overwriting them will be ignored.
+
 You can freely mix regex parameters together see [example](#regex-parameters-mix-example).
 
 ```jsonc
@@ -604,8 +609,8 @@ You can freely mix regex parameters together see [example](#regex-parameters-mix
     "yourRegexParameter": "(Regex logic)",
     "camelCase": "(Regex logic)", // Override built-in camelCase.
     "folderName": "(Regex logic)", // Overwriting will be ignored.
-    "FolderName": "(Regex logic)", // Overwriting will be ignored.
-  },
+    "FolderName": "(Regex logic)" // Overwriting will be ignored.
+  }
 }
 ```
 
@@ -750,6 +755,6 @@ Here you can set the paths you want to ignore. You can use all [micromatch.some]
 
 <h2><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Party%20Popper.png" alt="Party Popper" width="35" height="35" /></picture> Sponsors</h2>
 
-<p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94" target=”_blank”>sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
+<p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94">sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
 <p align="center"> Thanks to you, I can help others create their ideal projects!</p>
 <p align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Love-You%20Gesture.png" alt="Love-You Gesture" width="60px" height="60px" /></picture><p>

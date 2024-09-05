@@ -119,7 +119,7 @@ export default tseslint.config(
 
 ### Step 2
 
-Create a `namingRules.mjs` in the root of your project.<br>
+Create a `namingRules.mjs` in the root of your project.
 
 > [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
@@ -437,9 +437,9 @@ Available only when [allowOnlySpecifiedSelectors](#allow-only-specified-selector
 
 ### `selector: Selector | Selector[]` <a id="selector"></a>
 
-Here you define the selector or selectors you are interested in.<br>
+Here you define the selector or selectors you are interested in.
 
-Available selectors:<br>
+Available selectors:
 
 - `"class"`<br>
 - `"variable"`<br>
@@ -481,8 +481,9 @@ Useful if you use prefixes in your filenames and don't want them to be part of t
 
 ### `format?: string[] | string` <a id="format"></a>
 
-The format that the given [selector](#selector) must adhere to.<br>
-It is treated as a regular expression. If the [selector](#selector) name matches at least one regular expression, it will be considered valid.<br>
+The format that the given [selector](#selector) must adhere to.
+
+It is treated as a regular expression. If the [selector](#selector) name matches at least one regular expression, it will be considered valid.
 
 The following improvements are automatically added to the regular expression:
 
@@ -511,8 +512,10 @@ The following improvements are automatically added to the regular expression:
 
 ### `regexParameters?: Record<string, string>` <a id="regex-parameters"></a>
 
-A place where you can add your own regex parameters.<br>
-You can use [built-in regex parameters](#built-in-regex-parameters). You can overwrite them with your logic, exceptions are filename references.<br>
+A place where you can add your own regex parameters.
+
+You can use [built-in regex parameters](#built-in-regex-parameters). You can overwrite them with your logic, exceptions are filename references.
+
 You can freely mix regex parameters together see [example](#regex-parameters-mix-example).
 
 ```jsonc
@@ -642,6 +645,6 @@ Here are some examples of how easy it is to combine [regex parameters](#regex-pa
 
 <h2><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Party%20Popper.png" alt="Party Popper" width="35" height="35" /></picture> Sponsors</h2>
 
-<p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94" target=”_blank”>sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
+<p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94">sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
 <p align="center"> Thanks to you, I can help others create their ideal projects!</p>
 <p align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Love-You%20Gesture.png" alt="Love-You Gesture" width="60px" height="60px" /></picture><p>

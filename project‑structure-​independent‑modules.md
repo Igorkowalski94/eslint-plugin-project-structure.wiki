@@ -118,13 +118,13 @@ export default tseslint.config(
         },
       ],
     },
-  },
+  }
 );
 ```
 
 ### Step 2
 
-Create a `independentModules.mjs` in the root of your project.<br>
+Create a `independentModules.mjs` in the root of your project.
 
 > [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
@@ -273,7 +273,7 @@ export const independentModulesConfig = createIndependentModules({
 
 ### `modules: Module[]` <a id="modules"></a>
 
-A place where you can add your modules.<br>
+A place where you can add your modules.
 
 After creation, each module will not be able to import anything except external imports (these are allowed by default, can also be disabled).
 
@@ -286,15 +286,15 @@ After creation, each module will not be able to import anything except external 
     {
       "name": "Module 1",
       "pattern": "*",
-      "allowImportsFrom": [],
+      "allowImportsFrom": []
     },
     // Module 2 with "features/**" will not be taken into account because Module 1 with "*" meets the condition.
     {
       "name": "Module 2",
       "pattern": "features/**",
-      "allowImportsFrom": [],
-    },
-  ],
+      "allowImportsFrom": []
+    }
+  ]
 }
 ```
 
@@ -305,14 +305,14 @@ After creation, each module will not be able to import anything except external 
     {
       "name": "Module 2",
       "pattern": "features/**",
-      "allowImportsFrom": [],
+      "allowImportsFrom": []
     },
     {
       "name": "Module 1",
       "pattern": "*",
-      "allowImportsFrom": [],
-    },
-  ],
+      "allowImportsFrom": []
+    }
+  ]
 }
 ```
 
@@ -322,15 +322,15 @@ After creation, each module will not be able to import anything except external 
     {
       "name": "Module 1",
       "pattern": ["*", "!features/**"],
-      "allowImportsFrom": [],
+      "allowImportsFrom": []
     },
     // Module 2 with "features/**" will be taken into account because Module 1 with ["*", "!features/**"] ignores "features/**" pattern.
     {
       "name": "Module 2",
       "pattern": "features/**",
-      "allowImportsFrom": [],
-    },
-  ],
+      "allowImportsFrom": []
+    }
+  ]
 }
 ```
 
@@ -353,18 +353,18 @@ You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=
   "modules": [
     { "pattern": "features/**" },
     // Everything from the helpers folder except the index.ts and .js files.
-    { "pattern": ["helpers/**", "!(**/index.ts)", "!(**/*.js)"] },
-  ],
+    { "pattern": ["helpers/**", "!(**/index.ts)", "!(**/*.js)"] }
+  ]
 }
 ```
 
 ### `allowImportsFrom: (string | string[])[]` <a id="allow-imports-from"></a>
 
-The place where you specify what can be imported into your module.<br>
+The place where you specify what can be imported into your module.
 
-You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=readme-ov-file#every) functionalities.<br>
+You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=readme-ov-file#every) functionalities.
 
-If at least **one** pattern in `allowImportsFrom` meets the condition, the import is considered allowed.<br>
+If at least **one** pattern in `allowImportsFrom` meets the condition, the import is considered allowed.
 
 > [!WARNING]
 > The order of patterns matters! They are checked from top to bottom.
@@ -387,8 +387,8 @@ If at least **one** pattern in `allowImportsFrom` meets the condition, the impor
         ["components/**", "!components/**/helpers/**"],
 
         // All nested .js files in the helpers folder except index.js
-        ["helpers/**/*.js", "!helpers/**/index.js"],
-      ],
+        ["helpers/**/*.js", "!helpers/**/index.js"]
+      ]
     },
     {
       "allowImportsFrom": [
@@ -397,18 +397,18 @@ If at least **one** pattern in `allowImportsFrom` meets the condition, the impor
 
         // It will not be taken into account because "helpers/**/*.js" met the condition.
         // Not index.js files in the helpers folder.
-        "!helpers/**/index.js",
-      ],
-    },
-  ],
+        "!helpers/**/index.js"
+      ]
+    }
+  ]
 }
 ```
 
 ### `allowExternalImports?: boolean` <a id="allow-external-imports"></a>
 
-Here you can enable/disable the ability to import external imports (node_modules) in a given module.<br>
+Here you can enable/disable the ability to import external imports (node_modules) in a given module.
 
-The default value is true.
+The default value is `true`.
 
 ```jsonc
 {
@@ -416,9 +416,9 @@ The default value is true.
     {
       "allowExternalImports": false,
       //You can specify exceptions via allowImportsFrom.
-      "allowImportsFrom": ["react"],
-    },
-  ],
+      "allowImportsFrom": ["react"]
+    }
+  ]
 }
 ```
 
@@ -432,9 +432,9 @@ Here, you can set your custom error for a given module.
 
 ### `reusableImportPatterns?: Record<string, (string | string[])[]>` <a id="reusable-import-patterns"></a>
 
-To avoid repetitions, you can create reusable import patterns. <br>
-By writing `{yourKey}` you refer to a particular key in the `reusableImportPatterns` object,<br>
-you can use this reference in `reusableImportPatterns` and in [`allowImportsFrom`](#allow-imports-from).<br>
+To avoid repetitions, you can create reusable import patterns.
+
+By writing `{yourKey}` you refer to a particular key in the `reusableImportPatterns` object, you can use this reference in `reusableImportPatterns` and in [`allowImportsFrom`](#allow-imports-from).
 
 The library will automatically inform you about all usage errors such as: Infinite recursion, too many array nests. e.t.c.
 
@@ -460,25 +460,27 @@ The library will automatically inform you about all usage errors such as: Infini
     "pattern8": ["pattern8_a", ["{pattern2}"]],
     //          ["pattern8_a", ["pattern2_a", "pattern2_b"]]
 
-    "pattern9": ["pattern9_a", "{pattern3}"],
+    "pattern9": ["pattern9_a", "{pattern3}"]
     //          ["pattern9_a", "pattern3_a", "pattern3_b", ["pattern3_c", "pattern3_d"]]
   },
   "modules": [
     {
       "name": "Some Module",
       "pattern": "*",
-      "allowImportsFrom": ["{pattern1}/*.ts", "{pattern9}"],
+      "allowImportsFrom": ["{pattern1}/*.ts", "{pattern9}"]
       //                  ["pattern1_a/*.ts", "pattern9_a", "pattern3_a", "pattern3_b", ["pattern3_c", "pattern3_d"]]
-    },
-  ],
+    }
+  ]
 }
 ```
 
 ### `{family}` <a id="family"></a>
 
-`{family}` reference finds the common part between the import and the current file. <br>
-By default, at least **two** common parts are required, [`baseUrl`](#path-aliases) is not taken into account.<br>
-This will make your rule work **recursively**/apply to all nestings.<br>
+`{family}` reference finds the common part between the import and the current file.
+
+By default, at least **two** common parts are required, [`baseUrl`](#path-aliases) is not taken into account.
+This will make your rule work **recursively**/apply to all nestings.
+
 You can change the number of parts required, `{family_1}` at least one, `{family_3}` at least three common part etc.<br>
 
 ```
@@ -519,6 +521,7 @@ Import          = "features/Feature2/Feature2.types.ts"
 Reference to the directory of the file you are currently in.
 
 By default, `{dirname}` will refer to the nearest directory of the given file you are in.
+
 You can determine the directory lvl by the following notation `{dirname_2}`, `{dirname_3}` and so on.
 
 ```
@@ -541,8 +544,10 @@ Current file    = "features/Feature1/Child1/hooks/useComplexHook1/useComplexHook
 
 ### `tsconfigPath?: string` <a id="tsconfig-path"></a>
 
-The path to your `tsconfig.json`.<br>
-If your `tsconfig` is located in the root of your project, the plugin will automatically detect it.<br>
+The path to your `tsconfig.json`.
+
+If your `tsconfig` is located in the root of your project, the plugin will automatically detect it.
+
 If your `tsconfig` is located elsewhere, you can specify its location here.
 
 ```jsonc
@@ -564,9 +569,9 @@ import { Component } from "@components/Component";
   "pathAliases": {
     "baseUrl": ".",
     "paths": {
-      "@components/*": ["src/components/*"],
-    },
-  },
+      "@components/*": ["src/components/*"]
+    }
+  }
 }
 ```
 
@@ -598,6 +603,6 @@ The default value is `false`.
 
 <h2><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Party%20Popper.png" alt="Party Popper" width="35" height="35" /></picture> Sponsors</h2>
 
-<p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94" target=”_blank”>sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
+<p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94">sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
 <p align="center"> Thanks to you, I can help others create their ideal projects!</p>
 <p align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Love-You%20Gesture.png" alt="Love-You Gesture" width="60px" height="60px" /></picture><p>
