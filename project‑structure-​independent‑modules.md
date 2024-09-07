@@ -1,3 +1,4 @@
+<p>&nbsp;</p>
 <a id="root"></a>
 
 <p align="right">
