@@ -6,6 +6,7 @@ A minor configuration fix will be required for version <= 1.4.7.
 
 ## General changes
 
+- Improved performance.
 - A shorter notation option for [structure](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#structure).
 - `{parentName}`, `{ParentName}` is now `{folderName}`, `{FolderName}`, `{folder-name}`, `{folder_name}`, `{FOLDER_NAME}`
 - New build-in `{SNAKE_CASE}`, `{strictCamelCase}`, `{StrictPascalCase}` regexParameter.
@@ -15,6 +16,7 @@ A minor configuration fix will be required for version <= 1.4.7.
 - You can now use comments in `folderStructure.json`, `independentModules.json` and `namingRules.json` files.
 - Improved error messages for folder-structure.
 - Easier configuration of folder-structure. The `"extension"` key has been removed, now the file extension will be part of the `"name"`. You don't need to add `/^$/` to your regex, they will be added automatically and other improvements.
+- Checking the length of paths and notifying when the limit is exceeded.
 
 ## Changes for the file .eslintrc
 
@@ -23,11 +25,11 @@ From:
 ```jsonc
 {
   "rules": {
-    "project-structure/file-structure": "error", // warn | error
+    "project-structure/file-structure": "error" // warn | error
   },
   "settings": {
-    "project-structure/config-path": "projectStructure.json", // json | yaml
-  },
+    "project-structure/config-path": "projectStructure.json" // json | yaml
+  }
 }
 ```
 
@@ -36,11 +38,11 @@ To:
 ```jsonc
 {
   "rules": {
-    "project-structure/folder-structure": "error", // warn | error
+    "project-structure/folder-structure": "error" // warn | error
   },
   "settings": {
-    "project-structure/folder-structure-config-path": "folderStructure.json", // json | yaml
-  },
+    "project-structure/folder-structure-config-path": "folderStructure.json" // json | yaml
+  }
 }
 ```
 
@@ -61,11 +63,11 @@ From:
         "*.jpg",
         "*.ico",
         "*.yml",
-        "*.json",
+        "*.json"
       ],
-      "parser": "./node_modules/eslint-plugin-project-structure/dist/parser.js",
-    },
-  ],
+      "parser": "./node_modules/eslint-plugin-project-structure/dist/parser.js"
+    }
+  ]
 }
 ```
 
@@ -84,11 +86,11 @@ To:
         "*.jpg",
         "*.ico",
         "*.yml",
-        "*.json",
+        "*.json"
       ],
-      "parser": "eslint-plugin-project-structure/parser",
-    },
-  ],
+      "parser": "eslint-plugin-project-structure/parser"
+    }
+  ]
 }
 ```
 
@@ -98,7 +100,7 @@ From:
 
 ```jsonc
 {
-  "$schema": "node_modules/eslint-plugin-project-structure/projectStructure.schema.json",
+  "$schema": "node_modules/eslint-plugin-project-structure/projectStructure.schema.json"
 }
 ```
 
@@ -106,7 +108,7 @@ To:
 
 ```jsonc
 {
-  "$schema": "node_modules/eslint-plugin-project-structure/folderStructure.schema.json",
+  "$schema": "node_modules/eslint-plugin-project-structure/folderStructure.schema.json"
 }
 ```
 
