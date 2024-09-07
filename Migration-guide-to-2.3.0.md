@@ -10,7 +10,7 @@ A minor configuration fix will be required for version <= 1.4.7.
 - A shorter notation option for [structure](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#structure).
 - `{parentName}`, `{ParentName}` is now `{folderName}`, `{FolderName}`, `{folder-name}`, `{folder_name}`, `{FOLDER_NAME}`
 - New build-in `{SNAKE_CASE}`, `{strictCamelCase}`, `{StrictPascalCase}` regexParameter.
-- The entire documentation has been rewritten for ESLint's new config system. Examples with the old ESLint configuration can be found in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#readme) for eslint-plugin-project-structure rules.
+- The entire documentation has been rewritten for ESLint's new config system. Examples with the old ESLint configuration can be found in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
 - New option for creating a configuration file in an .mjs file with TypeScript support.
 - [Enforcing the existence](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#enforce-existence) of a files/folders when a specific file/folder exists. For example, if `src/Component.tsx` exists, then `src/Component.test.tsx` and `src/stories/Component.stories.tsx` must also exist.
 - You can now use comments in `folderStructure.json`, `independentModules.json` and `namingRules.json` files.
@@ -174,7 +174,7 @@ Examples: `Component`, `ComponentName`, `ComponentName1`.
 
 ## New rules
 
-🎮[Playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#readme) for eslint-plugin-project-structure rules.
+🎮[Playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
 
 <h2 align="center"><a href="https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bindependent%E2%80%91modules#root"> project&#8209;structure/&#8203;independent&#8209;modules</a></h2>
 <p align="center">A key principle of a healthy project is to prevent the creation of a massive dependency tree,
