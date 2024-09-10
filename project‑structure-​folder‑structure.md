@@ -36,7 +36,7 @@
 - An option to create a separate configuration file with TypeScript support.
 - Forcing a nested/flat structure for a given folder.
 - Support for all file extensions.
-- Folder recursion. You can nest a given folder structure recursively.
+- Folder recursion. You can nest a given folder structure recursively. Option to set a folder nesting limit, if a given folder structure exceeds the limit, it will be flattened.
 - Fewer repetitions and precise error messages, even for deeply nested folders (recursion), by representing the folder structure as a tree.
 - Checking the length of paths and notifying when the limit is exceeded.
 
@@ -54,7 +54,7 @@ Leave a ⭐ and share the link with your friends.<br>
 
 ## 📚 Documentation
 
-- [Migration guide to 2.3.0](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/Migration-guide-to-2.3.0)
+- [Migration guide to 2.4.0](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/Migration-guide-to-2.4.0)
 - [project-structure/independent-modules](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bindependent%E2%80%91modules#root)
 - [project-structure/naming-rules](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bnaming%E2%80%91rules#root)
 
@@ -72,11 +72,13 @@ Leave a ⭐ and share the link with your friends.<br>
   - [ruleId](#ruleid)
   - [rules](#rules)
   - [Folder recursion](#folder-recursion)
+  - [folderRecursionLimit](#folder-recursion-limit)
   - [structure](#structure)
   - [regexParameters](#regex-parameters)
     - [Built-in regex parameters](#built-in-regex-parameters)
     - [Regex parameters mix example](#regex-parameters-mix-example)
   - [ignorePatterns](#ignore-patterns)
+  - [longPathsInfo](#long-paths-info)
 
 ## 💾 Installation <a id="installation"></a>
 
@@ -385,13 +387,39 @@ When used without [children](#children) this will be the name of `file`.<br>
 
 ### `children?: Rule[]` <a id="children"></a>
 
-`Folder` children rules.<br>
+`Folder` children rules.
 
 > [!WARNING]
 > Folder needs to contain at least one file/subfolder with file to be validated. ESLint and Git ignore empty folders, so they won’t be pushed to the repository and will only remain visible locally.
 
 ```jsonc
 { "children": [{ "name": "Child" }] }
+```
+
+All duplicate rules will be ignored:
+
+```jsonc
+{
+  "children": [
+    { "name": "folder1", "children": [{ "name": "hello.ts" }] },
+    { "name": "folder1", "children": [{ "name": "hi.js" }] }, // IGNORED
+
+    { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
+    { "name": "{camelCase}", "children": [{ "name": "hi.js" }] } // IGNORED
+  ]
+}
+```
+
+`children` are automatically sorted to prevent overlap:
+
+```jsonc
+{
+  "children": [
+    { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
+    // It will be considered before the {camelCase} rule because it is a fixed name.
+    { "name": "folder1", "children": [{ "name": "hi.js" }] }
+  ]
+}
 ```
 
 ### `enforceExistence?: string[]` <a id="enforce-existence"></a>
@@ -447,7 +475,7 @@ A reference to your reusable rule.
 { "ruleId": "yourReusableRule" }
 ```
 
-You can use it with other keys like [name](#name) and [children](#children) but remember that they will **override** the keys from your reusable rule.
+You can use it with other keys like [name](#name), [children](#children) and [enforceExistence](#enforce-existence) but remember that they will **override** the keys from your reusable rule.
 
 This is useful if you want to get rid of a lot of repetition in your structure, for example, `folders` have different [name](#name), but the same [children](#children).
 
@@ -502,7 +530,7 @@ This is useful if you want to get rid of a lot of repetition in your structure, 
 }
 ```
 
-### `rules?: Record<string, Rule>` <a id="rules"></a>
+### `rules?: Record<string, FolderRecursionRule>` <a id="rules"></a>
 
 A place where you can add your reusable rules.
 
@@ -520,29 +548,39 @@ The key in the object will correspond to [ruleId](#ruleid), which you can then u
 
 ### Folder recursion
 
-You can easily create recursions when you refer to the same [ruleId](#ruleid) that your rule has.
+You can easily create folder recursions when you refer to the same [ruleId](#ruleid) that your rule has.
+
+The folder recursion can start at any level of nesting. In this case, the folder recursion will always start from the hooks folder:
+
+```
+hooks/useHook1/hooks/useHook2/hooks/useHook3/useHook3.ts
+
+hooks/category/useHook1/hooks/category/useHook2/hooks/category/useHook3/useHook3.ts
+```
+
+By default, your rule will support an unlimited number of nesting levels. However, if you want to limit the nesting to, for example, 4 levels, you can achieve this by using [folderRecursionLimit](#folder-recursion-limit).
 
 Let's assume you want all files in the `src` folder to follow `{PascalCase}` with any file extension, and all folders to follow `{camelCase}`.
 
-In this case, the recursion will look like this:
+In this case, the folder recursion will look like this:
 
 ```
 .
 ├── ...
 └── 📂 src
     ├── ...
-    ├── 📄 File1.tsx
-    └── 📂 folder1
+    ├── 📄 File.tsx
+    └── 📂 folder2
         ├── ...
-        ├── 📄 File2.ts
-        └── 📂 folder2
+        ├── 📄 File.ts
+        └── 📂 folder3
             ├── ...
-            ├── 📄 File3.js
-            └── 📁 folder3
+            ├── 📄 File.js
+            └── 📁 folder4
                 ├── ...
-                ├── 📄 File4.jsx
-                └── 📂 folder4
-                    └── ... (recursion)
+                ├── 📄 File.jsx
+                └── 📂 folder5
+                    └── ... (folder recursion)
 ```
 
 ```jsonc
@@ -551,6 +589,44 @@ In this case, the recursion will look like this:
   "rules": {
     "folderRule": {
       "name": "{camelCase}",
+      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }]
+    }
+  }
+}
+```
+
+### `folderRecursionLimit?: number` <a id="folder-recursion-limit"></a>
+
+You can set a folder recursion limit for specific folders.
+
+If the limit for a specific folder is exceeded, the last level of nesting will be flattened.
+
+The `folderRecursionLimit` is only available for reusable [rules](#rules).
+
+```
+.
+├── ...
+└── 📂 src
+    ├── ...
+    ├── 📄 File.tsx
+    └── 📂 folder2
+        ├── ...
+        ├── 📄 File.ts
+        └── 📂 folder3
+            ├── ...
+            ├── 📄 File.js
+            └── 📁 folder4
+                ├── ...
+                └── 📄 File.jsx
+```
+
+```jsonc
+{
+  "structure": [{ "name": "src", "ruleId": "folderRule" }],
+  "rules": {
+    "folderRule": {
+      "name": "{camelCase}",
+      "folderRecursionLimit": 4,
       "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }]
     }
   }
@@ -764,6 +840,30 @@ Here you can set the paths you want to ignore. You can use all [micromatch.some]
 
 ```jsonc
 { "ignorePatterns": ["src/legacy/**"] }
+```
+
+### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; }` <a id="long-paths-info"></a>
+
+Too long paths can cause various issues, such as errors when moving or copying a project, unexpected behavior of various tools.
+
+Different systems support different path lengths:
+
+- Windows 260 or 32 767 characters if long path support is enabled in Windows 10.
+- Unix/Linux 4096 characters.
+- macOS 1024 characters.
+
+Even with long path support enabled, many programs and tools may not handle long paths properly.
+
+If the path exceeds 240 characters, the plugin will display a warning by default.
+
+You can change the path length limit, adjust the notification mode, or disable it entirely.
+
+```jsonc
+{ "longPathsInfo": false }
+```
+
+```jsonc
+{ "longPathsInfo": { "maxLength": 240, "mode": "warn" } }
 ```
 
 <h2><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Party%20Popper.png" alt="Party Popper" width="35" height="35" /></picture> Sponsors</h2>

@@ -1,12 +1,13 @@
-# Migration guide to 2.3.0
+# Migration guide to 2.4.0
 
-Version 2.3.0 introduces two new rules and minor configuration improvements.
+Version 2.4.0 introduces two new rules and minor configuration improvements.
 
 A minor configuration fix will be required for version <= 1.4.7.
 
 ## General changes
 
 - Improved performance.
+- [folderRecursionLimit](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#folder-ecursion-limit). Option to set a folder nesting limit, if a given folder structure exceeds the limit, it will be flattened.
 - A shorter notation option for [structure](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#structure).
 - `{parentName}`, `{ParentName}` is now `{folderName}`, `{FolderName}`, `{folder-name}`, `{folder_name}`, `{FOLDER_NAME}`
 - New build-in `{SNAKE_CASE}`, `{strictCamelCase}`, `{StrictPascalCase}` regexParameter.
