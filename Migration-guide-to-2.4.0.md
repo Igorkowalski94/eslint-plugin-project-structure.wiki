@@ -7,7 +7,7 @@ A minor configuration fix will be required for version <= 1.4.7.
 ## General changes
 
 - Improved performance.
-- [folderRecursionLimit](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#folder-recursion-limit). Option to set a folder nesting limit, if a given folder structure exceeds the limit, it will be flattened.
+- [folderRecursionLimit](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#folder-recursion-limit). Option to set a folder nesting limit.
 - A shorter notation option for [structure](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#structure).
 - `{parentName}`, `{ParentName}` is now `{folderName}`, `{FolderName}`, `{folder-name}`, `{folder_name}`, `{FOLDER_NAME}`
 - New build-in `{SNAKE_CASE}`, `{strictCamelCase}`, `{StrictPascalCase}` regexParameter.

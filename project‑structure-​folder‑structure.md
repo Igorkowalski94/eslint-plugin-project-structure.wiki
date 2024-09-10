@@ -36,7 +36,7 @@
 - An option to create a separate configuration file with TypeScript support.
 - Forcing a nested/flat structure for a given folder.
 - Support for all file extensions.
-- Folder recursion. You can nest a given folder structure recursively. Option to set a folder nesting limit, if a given folder structure exceeds the limit, it will be flattened.
+- Folder recursion. You can repeatedly nest a folder structure and set a limit on the nesting depth. There is also an option to change the rule at the final level, such as flattening the folder structure.
 - Fewer repetitions and precise error messages, even for deeply nested folders (recursion), by representing the folder structure as a tree.
 - Checking the length of paths and notifying when the limit is exceeded.
 
@@ -599,8 +599,6 @@ In this case, the folder recursion will look like this:
 
 You can set a folder recursion limit for specific folders.
 
-If the limit for a specific folder is exceeded, the last level of nesting will be flattened.
-
 The `folderRecursionLimit` is only available for reusable [rules](#rules).
 
 ```
@@ -628,6 +626,49 @@ The `folderRecursionLimit` is only available for reusable [rules](#rules).
       "name": "{camelCase}",
       "folderRecursionLimit": 4,
       "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }]
+    }
+  }
+}
+```
+
+There is also an option to change the rule at the final level:
+
+```
+.
+├── ...
+└── 📂 src
+    ├── ...
+    ├── 📄 File.tsx
+    └── 📂 folder2
+        ├── ...
+        ├── 📄 File.ts
+        └── 📂 folder3
+            ├── ...
+            ├── 📄 File.js
+            └── 📁 folder4
+                ├── 📁 folder5
+                │   └── 📄 HELLO.ts
+                └── 📄 File.jsx
+```
+
+```jsonc
+{
+  "structure": [{ "name": "src", "ruleId": "folderRule" }],
+  "rules": {
+    "folderRule": {
+      "name": "{camelCase}",
+      "folderRecursionLimit": 4,
+      "children": [
+        { "name": "{PascalCase}.*" },
+
+        // { "name": "{camelCase}", "children": [...] }
+        { "ruleId": "folderRule" },
+
+        // This rule will only be considered when the final nesting of the 'folderRule' rule occurs.
+        // This is possible due to the built-in 'children' behavior, which removes rules with the same 'name'.
+        // As the last nesting removes the 'folderRule', our rule will be taken into account.
+        { "name": "{camelCase}", "children": [{ "name": "HELLO.ts" }] }
+      ]
     }
   }
 }
