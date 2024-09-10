@@ -665,7 +665,7 @@ There is also an option to change the rule at the final level:
         { "ruleId": "folderRule" },
 
         // This rule will only be considered when the final nesting of the 'folderRule' rule occurs.
-        // This is possible due to the built-in 'children' behavior, which removes rules with the same 'name'.
+        // This is possible due to the built-in 'children' behavior, which ignores rules with the same 'name'.
         // As the last nesting removes the 'folderRule', our rule will be taken into account.
         { "name": "{camelCase}", "children": [{ "name": "HELLO.ts" }] }
       ]
