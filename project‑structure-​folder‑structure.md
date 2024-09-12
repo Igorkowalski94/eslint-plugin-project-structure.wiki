@@ -173,7 +173,7 @@ export default tseslint.config(
 
 ### Step 2
 
-Create a `folderStructure.mjs` in the root of your project.
+Create a `folderStructure.mjs` in the root of your project and add `projectStructure.cache.json` to your `.gitignore` file.
 
 > [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
