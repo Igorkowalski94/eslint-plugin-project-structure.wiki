@@ -393,10 +393,10 @@ When used without [children](#children) this will be the name of `file`.<br>
 > Folder needs to contain at least one file/subfolder with file to be validated. ESLint and Git ignore empty folders, so they won’t be pushed to the repository and will only remain visible locally.
 
 ```jsonc
-{ "children": [{ "name": "Child" }] }
+{ "children": [{ "name": "Child.ts" }] }
 ```
 
-All duplicate rules will be ignored:
+All duplicate name rules will be ignored:
 
 ```jsonc
 {
@@ -449,7 +449,10 @@ In `enforceExistence`, the following references are available:
       {
         "name": "src",
         "children": [
-          { "name": "stories", "children": [{ "name": "{camelCase}.tsx" }] },
+          {
+            "name": "stories",
+            "children": [{ "name": "{camelCase}.stories.tsx" }]
+          },
           { "name": "{PascalCase}.test.tsx" },
           {
             // If ./src/ComponentName.tsx exist:
