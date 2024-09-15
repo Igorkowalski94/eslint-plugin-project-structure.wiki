@@ -471,7 +471,7 @@ Available selectors:
 }
 ```
 
-### `filenamePartsToRemove?: string[]` <a id="filename-parts-to-remove"></a>
+### `filenamePartsToRemove?: string | string[]` <a id="filename-parts-to-remove"></a>
 
 Useful if you use prefixes in your filenames and don't want them to be part of the [selector](#selector) name.
 
@@ -484,14 +484,14 @@ Useful if you use prefixes in your filenames and don't want them to be part of t
   "fileRules": [
     {
       "selector": "arrowFunction",
-      "filenamePartsToRemove": [".react"], // ComponentName.react.tsx => ComponentName.tsx
+      "filenamePartsToRemove": ".react", // ComponentName.react.tsx => ComponentName.tsx
       "format": "{FileName}" // const ComponentName = () => {}
     }
   ]
 }
 ```
 
-### `format?: string[] | string` <a id="format"></a>
+### `format?: string | string[]` <a id="format"></a>
 
 The format that the given [selector](#selector) must adhere to.
 
