@@ -422,7 +422,7 @@ All duplicate name rules will be ignored:
 }
 ```
 
-### `enforceExistence?: string[]` <a id="enforce-existence"></a>
+### `enforceExistence?: string | string[]` <a id="enforce-existence"></a>
 
 Enforce the existence of other folders/files when a given folder/file exists.
 
@@ -441,9 +441,7 @@ In `enforceExistence`, the following references are available:
 {
   "structure": {
     // If root directory exists.
-    "enforceExistence": [
-      "src" // ./src must exist.
-    ],
+    "enforceExistence": "src", // ./src must exist.
     "children": [
       { "name": "*" },
       {
@@ -714,7 +712,7 @@ or
 ```jsonc
 {
   "structure": {
-    "enforceExistence": ["src"],
+    "enforceExistence": "src",
     "children": [
       { "name": "libs", "children": [] },
       { "name": "src", "children": [] },
