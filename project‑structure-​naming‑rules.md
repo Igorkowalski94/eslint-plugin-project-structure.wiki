@@ -170,14 +170,29 @@ export const namingRulesConfig = createNamingRules({
       ],
     },
     // In this example, we want all `.ts` files, except `index.ts`, to adhere to the following rules:
-    // - They may contain at most one arrowFunction that follows `{fileName}`.
-    // - They may include at most two types or interfaces that match `{FileName}Props` or `{file_name}_return`.
+    // - They may contain at most two types or interfaces that match `Props` or `Return`.
+    // - They may export at most two types or interfaces that match `{FileName}Props` or `{file_name}_return`.
+    // - They may export at most one arrowFunction that follows `{fileName}`.
     // - All nested arrowFunctions and variables must follow `{camelCase}`.
     // - If a variable is used at the root of our file, an error will appear indicating that it should be moved to a `.consts.ts` file.
+    // - If a arrowFunction is used at the root of our file, an error will appear indicating that it should be moved to a `helpers` folder.
     // - All other selectors not specified in the rules for this file are prohibited.
     {
       filePattern: ["**/*.ts", "!(**/index.ts)"],
       fileRootRules: {
+        allowOnlySpecifiedSelectors: true,
+        errors: {
+          variable: "Move all variables to .consts file.",
+          arrowFunction: "We keep all utility functions in the helpers folder.",
+        },
+        rules: [
+          {
+            selector: ["interface", "type"],
+            format: ["Props", "Return"],
+          },
+        ],
+      },
+      fileExportsRules: {
         allowOnlySpecifiedSelectors: true,
         errors: {
           variable: "Move all variables to .consts.ts file.",
@@ -225,21 +240,34 @@ export const VARIABLE_2 = "";
 ```ts
 // File transformUserData.ts
 
-// Satisfies fileRootRules format = "{FileName}Props"
-interface TransformUserDataProps {
+// Satisfies fileRootRules format = "Props"
+interface Props {
   name: number;
   surname: number;
   email: string;
 }
 
-// Satisfies fileRootRules format = "{file_name}_return"
-interface transform_user_data_return {
+// Satisfies fileRootRules format = "Return"
+interface Return {
   fullName: string;
   email: string;
 }
 
-// Satisfies fileRootRules format = "{fileName}"
-const transformUserData = ({
+// Satisfies fileExportsRules format = "{FileName}Props"
+export interface TransformUserDataProps {
+  name: number;
+  surname: number;
+  email: string;
+}
+
+// Satisfies fileExportsRules format = "{file_name}_return"
+export interface transform_user_data_return {
+  fullName: string;
+  email: string;
+}
+
+// Satisfies fileExportsRules format = "{fileName}"
+export const transformUserData = ({
   name,
   surname,
   email,
