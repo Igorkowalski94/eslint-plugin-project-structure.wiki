@@ -884,7 +884,7 @@ Here you can set the paths you want to ignore. You can use all [micromatch.some]
 { "ignorePatterns": ["src/legacy/**"] }
 ```
 
-### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; }` <a id="long-paths-info"></a>
+### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; root?: string; countFromSystemRoot?: boolean; }` <a id="long-paths-info"></a>
 
 Too long paths can cause various issues, such as errors when moving or copying a project, unexpected behavior of various tools.
 
@@ -896,16 +896,28 @@ Different systems support different path lengths:
 
 Even with long path support enabled, many programs and tools may not handle long paths properly.
 
+By default, the path is counted from the project root.
+
 If the path exceeds 240 characters, the plugin will display a warning by default.
 
-You can change the path length limit, adjust the notification mode, or disable it entirely.
+You can change the path length limit, adjust the notification mode, choose from which point the path should be counted or disable it entirely.
 
 ```jsonc
-{ "longPathsInfo": false }
+{ "longPathsInfo": { "maxLength": 240, "root": "../../", "mode": "warn" } }
 ```
 
 ```jsonc
-{ "longPathsInfo": { "maxLength": 240, "mode": "warn" } }
+{
+  "longPathsInfo": {
+    "maxLength": 240,
+    "countFromSystemRoot": true,
+    "mode": "error"
+  }
+}
+```
+
+```jsonc
+{ "longPathsInfo": false }
 ```
 
 <h2><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Party%20Popper.png" alt="Party Popper" width="35" height="35" /></picture> Sponsors</h2>

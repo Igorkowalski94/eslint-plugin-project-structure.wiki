@@ -265,10 +265,12 @@ This way, you can ignore specific folders/files:
 ```jsonc
 {
   "filesRules": [
+    // Ignore all files from the `legacy` folder.
     { "filePattern": "legacy/**" },
     {
-      "filePattern": "*",
-      "fileRootRules": [
+      // All `.ts` files from the `components` folders, or all `.js` files from the `helpers` folders.
+      "filePattern": "(**/components/*.ts|**/helpers/*.js)",
+      "fileRules": [
         {
           "selector": "variable",
           "format": "{SNAKE_CASE}"
@@ -294,8 +296,8 @@ This way, you can ignore specific folders/files:
         }
       ]
     },
-    // File rule with "**/*.consts.ts" will not be taken into account because file rule with "*" meets the condition.
     {
+      // File rule with "**/*.consts.ts" will not be taken into account because file rule with "*" meets the condition.
       "filePattern": "**/*.consts.ts",
       "fileRootRules": [
         {
@@ -311,8 +313,8 @@ This way, you can ignore specific folders/files:
 ```jsonc
 {
   "filesRules": [
-    // File rule with "**/*.consts.ts" will be taken into account because file rule with "*" is below file rule with "**/*.consts.ts".
     {
+      // File rule with "**/*.consts.ts" will be taken into account because file rule with "*" is below file rule with "**/*.consts.ts".
       "filePattern": "**/*.consts.ts",
       "fileRootRules": [
         {
@@ -346,8 +348,8 @@ This way, you can ignore specific folders/files:
         }
       ]
     },
-    // File rule with "**/*.consts.ts" will be taken into account because file rule with ["*", "!(**/*.consts.ts)"] ignores "**/*.consts.ts" pattern.
     {
+      // File rule with "**/*.consts.ts" will be taken into account because file rule with ["*", "!(**/*.consts.ts)"] ignores "**/*.consts.ts" pattern.
       "filePattern": "**/*.consts.ts",
       "fileRootRules": [
         {
