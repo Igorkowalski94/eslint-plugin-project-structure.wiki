@@ -29,7 +29,7 @@
 <h4><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Rocket.png" alt="Rocket" width="35" height="35" /></picture> Features:</h4>
 
 - Naming validation.
-- Supported selectors: `class`, `variable`, `variableCallExpression`, `variableTaggedTemplateExpression`, `variableMemberExpression`, `function`, `arrowFunction`, `type`, `interface`, `enum`.
+- Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableCallExpression`, `variableTaggedTemplateExpression`, `variableMemberExpression`.
 - Naming rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
 - Prohibit the use of given selectors in a given file. For example, `**/*.consts.ts` files can only contain variables, `**/*.types.ts` files can only contain enums, interfaces and types.
 - Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
@@ -501,15 +501,15 @@ Here you define the selector or selectors you are interested in.
 Available selectors:
 
 - `"class"`
-- `"variable"`
-- `"variableCallExpression"`
-- `"variableTaggedTemplateExpression"`
-- `"variableMemberExpression"`
 - `"function"`
 - `"arrowFunction"`
 - `"type"`
 - `"interface"`
 - `"enum"`
+- `"variable"`
+- `"variableCallExpression"`
+- `"variableTaggedTemplateExpression"`
+- `"variableMemberExpression"`
 
 ```jsonc
 {
