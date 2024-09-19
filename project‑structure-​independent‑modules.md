@@ -503,7 +503,7 @@ The library will automatically inform you about all usage errors such as: Infini
 By default, at least **two** common parts are required, [`baseUrl`](#path-aliases) is not taken into account.
 This will make your rule work **recursively**/apply to all nestings.
 
-You can change the number of parts required, `{family_1}` at least one, `{family_3}` at least three common part etc.<br>
+You can change the number of parts required, `{family_1}` at least one, `{family_3}` at least three common part etc.
 
 ```
 Example 1
@@ -616,7 +616,8 @@ If the extension you are using is not on the list, you can extend it.
 
 ### `debugMode?: boolean` <a id="debug-mode"></a>
 
-Debug mode showing the current [`allowImportsFrom`](#allow-imports-from), [`{family}`](#family), and [`{dirname}`](#dirname) for a given import.<br>
+Debug mode showing the current [`allowImportsFrom`](#allow-imports-from), [`{family}`](#family), and [`{dirname}`](#dirname) for a given import.
+
 The default value is `false`.
 
 ```jsonc
