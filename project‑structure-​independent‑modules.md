@@ -333,10 +333,10 @@ After creation, each module will not be able to import anything except external 
   "modules": [
     {
       "name": "Module 1",
-      "pattern": ["*", "!features/**"],
+      "pattern": [["*", "!features/**"]],
       "allowImportsFrom": []
     },
-    // Module 2 with "features/**" will be taken into account because Module 1 with ["*", "!features/**"] ignores "features/**" pattern.
+    // Module 2 with "features/**" will be taken into account because Module 1 with [["*", "!features/**"]] ignores "features/**" pattern.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -354,18 +354,28 @@ The name of your module.
 { "modules": [{ "name": "features" }] }
 ```
 
-### `pattern: string | string[]` <a id="pattern"></a>
+### `pattern: string | (string | string[])[]` <a id="pattern"></a>
 
-Your module's pattern.<br>
+Your module's pattern.
 
-You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=readme-ov-file#every) functionalities.
+The outer array checks if any pattern meets the requirements. The inner array checks if all patterns meet the requirements.
+
+You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
 ```jsonc
 {
   "modules": [
+    //  All files from the `features` folder.
     { "pattern": "features/**" },
-    // Everything from the helpers folder except the index.ts and .js files.
-    { "pattern": ["helpers/**", "!(**/index.ts)", "!(**/*.js)"] }
+    //  All files from the `components` folder or all files from the `globalComponents` folder .
+    { "pattern": ["components/**", "globalComponents/**"] },
+    //  All files from the `globalHelpers` folder or all files from the `helpers` folder  except the `index.ts` and `.js` files.
+    {
+      "pattern": [
+        "globalHelpers/**",
+        ["helpers/**", "!(**/index.ts)", "!(**/*.js)"]
+      ]
+    }
   ]
 }
 ```
@@ -374,9 +384,9 @@ You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=
 
 The place where you specify what can be imported into your module.
 
-You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=readme-ov-file#every) functionalities.
-
 If at least **one** pattern in `allowImportsFrom` meets the condition, the import is considered allowed.
+
+You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
 > [!WARNING]
 > The order of patterns matters! They are checked from top to bottom.

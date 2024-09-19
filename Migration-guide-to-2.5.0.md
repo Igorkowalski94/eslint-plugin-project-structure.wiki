@@ -1,11 +1,12 @@
-# Migration guide to 2.4.0
+# Migration guide to 2.5.0
 
-Version 2.4.0 introduces two new rules and minor configuration improvements.
+Version 2.5.0 introduces two new rules and minor configuration improvements.
 
 A minor configuration fix will be required for version <= 1.4.7.
 
 ## General changes
 
+- [Improved pattern searching](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#ignore-patterns). A combination of `.some` with `.every`.
 - Improved performance.
 - A caching system that ensures only a single message is displayed for folder-related errors.
 - [folderRecursionLimit](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bfolder%E2%80%91structure#folder-recursion-limit). Option to set a folder nesting limit.

@@ -54,7 +54,7 @@ Leave a ⭐ and share the link with your friends.<br>
 
 ## 📚 Documentation
 
-- [Migration guide to 2.4.0](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/Migration-guide-to-2.4.0)
+- [Migration guide to 2.5.0](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/Migration-guide-to-2.5.0)
 - [project-structure/independent-modules](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bindependent%E2%80%91modules#root)
 - [project-structure/naming-rules](https://github.com/Igorkowalski94/eslint-plugin-project-structure/wiki/project%E2%80%91structure-%E2%80%8Bnaming%E2%80%91rules#root)
 
@@ -876,12 +876,29 @@ Here are some examples of how easy it is to combine [regex parameters](#regex-pa
 { "name": "{FolderName}.{snake_case}(.(test|api))?.ts" }
 ```
 
-### `ignorePatterns?: string[]` <a id="ignore-patterns"></a>
+### `ignorePatterns?: string | (string | string[])[]` <a id="ignore-patterns"></a>
 
-Here you can set the paths you want to ignore. You can use all [micromatch.some](https://github.com/micromatch/micromatch?tab=readme-ov-file#some) functionalities.
+Here you can set the paths you want to ignore.
+
+The outer array checks if any pattern meets the requirements. The inner array checks if all patterns meet the requirements.
+
+You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
+
+````jsonc
+// Ignore all files from the `src/legacy` folder.
+{ "ignorePatterns": "src/legacy/**" }
+``
+
+// Ignore all files from the `src/legacy` folder or all files from `src/components` folder.
+```jsonc
+{ "ignorePatterns": ["src/legacy/**", "src/components/**"] }
+````
 
 ```jsonc
-{ "ignorePatterns": ["src/legacy/**"] }
+// Ignore all files from the `src/legacy` folder or all files from the `src/components` folder  except `.tsx` files.
+{
+  "ignorePatterns": ["src/legacy/**", ["src/components/**", "!(**/*.tsx)"]]
+}
 ```
 
 ### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; root?: string; countFromSystemRoot?: boolean; }` <a id="long-paths-info"></a>

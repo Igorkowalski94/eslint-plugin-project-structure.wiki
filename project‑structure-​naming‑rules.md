@@ -169,7 +169,7 @@ export const namingRulesConfig = createNamingRules({
         },
       ],
     },
-    // In this example, we want all `.ts` files, except `index.ts`, to adhere to the following rules:
+    // In this example, we want all `.js` files or all `.ts` files, except `index.ts`, to adhere to the following rules:
     // - They may contain at most two types or interfaces that match `Props` or `Return`.
     // - They may export at most two types or interfaces that match `{FileName}Props` or `{file_name}_return`.
     // - They may export at most one arrowFunction that follows `{fileName}`.
@@ -178,7 +178,7 @@ export const namingRulesConfig = createNamingRules({
     // - If a arrowFunction is used at the root of our file, an error will appear indicating that it should be moved to a `helpers` folder.
     // - All other selectors not specified in the rules for this file are prohibited.
     {
-      filePattern: ["**/*.ts", "!(**/index.ts)"],
+      filePattern: ["**/*.js", ["**/*.ts", "!(**/index.ts)"]],
       fileRootRules: {
         allowOnlySpecifiedSelectors: true,
         errors: {
@@ -296,8 +296,8 @@ This way, you can ignore specific folders/files:
     // Ignore all files from the `legacy` folder.
     { "filePattern": "legacy/**" },
     {
-      // All `.ts` files from the `components` folders, or all `.js` files from the `helpers` folders.
-      "filePattern": "(**/components/*.ts|**/helpers/*.js)",
+      // All `.ts` files from the `components` folders or all `.js` files from the `helpers` folders.
+      "filePattern": ["**/components/*.ts", "**/helpers/*.js"],
       "fileRules": [
         {
           "selector": "variable",
@@ -368,7 +368,7 @@ This way, you can ignore specific folders/files:
 {
   "filesRules": [
     {
-      "filePattern": ["*", "!(**/*.consts.ts)"],
+      "filePattern": [["*", "!(**/*.consts.ts)"]],
       "fileRootRules": [
         {
           "selector": "variable",
@@ -377,7 +377,7 @@ This way, you can ignore specific folders/files:
       ]
     },
     {
-      // File rule with "**/*.consts.ts" will be taken into account because file rule with ["*", "!(**/*.consts.ts)"] ignores "**/*.consts.ts" pattern.
+      // File rule with "**/*.consts.ts" will be taken into account because file rule with [["*", "!(**/*.consts.ts)"]] ignores "**/*.consts.ts" pattern.
       "filePattern": "**/*.consts.ts",
       "fileRootRules": [
         {
@@ -390,13 +390,27 @@ This way, you can ignore specific folders/files:
 }
 ```
 
-### `filePattern: string | string[]` <a id="file-pattern"></a>
+### `filePattern: string | (string | string[])[]` <a id="file-pattern"></a>
 
-Here you define which files should meet the rules. You can use all [micromatch.every](https://github.com/micromatch/micromatch?tab=readme-ov-file#every) functionalities.
+Here you define which files should meet the rules.
+
+The outer array checks if any pattern meets the requirements. The inner array checks if all patterns meet the requirements.
+
+You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
 ```jsonc
-// Name rules for all .ts files except index.ts
-{ "filePattern": ["**/*.ts", "!(**/index.ts)"] }
+// Name rules for all `.ts`,
+{ "filePattern": "**/*.ts" }
+```
+
+```jsonc
+// Name rules for all `.js` files or all `.ts` files.
+{ "filePattern": ["**/*.js", "**/*.ts"] }
+```
+
+```jsonc
+// Name rules for all `.js` files or all `.ts` files except `index.ts`
+{ "filePattern": ["**/*.js", ["**/*.ts", "!(**/index.ts)"]] }
 ```
 
 ### `fileExportRules, fileRootRules, fileRules?: NamingRule[] | NamingRuleObject` <a id="file-rules"></a>
