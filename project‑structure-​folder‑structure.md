@@ -884,21 +884,19 @@ The outer array checks if any pattern meets the requirements. The inner array ch
 
 You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
-````jsonc
+```jsonc
 // Ignore all files from the `src/legacy` folder.
 { "ignorePatterns": "src/legacy/**" }
-``
+```
 
-// Ignore all files from the `src/legacy` folder or all files from `src/components` folder.
 ```jsonc
+// Ignore all files from the `src/legacy` folder or all files from `src/components` folder.
 { "ignorePatterns": ["src/legacy/**", "src/components/**"] }
-````
+```
 
 ```jsonc
 // Ignore all files from the `src/legacy` folder or all files from the `src/components` folder  except `.tsx` files.
-{
-  "ignorePatterns": ["src/legacy/**", ["src/components/**", "!(**/*.tsx)"]]
-}
+{ "ignorePatterns": ["src/legacy/**", ["src/components/**", "!(**/*.tsx)"]] }
 ```
 
 ### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; root?: string; countFromSystemRoot?: boolean; }` <a id="long-paths-info"></a>
@@ -942,3 +940,4 @@ You can change the path length limit, adjust the notification mode, choose from 
 <p align="center">A big thank you to all the <a href="https://github.com/sponsors/Igorkowalski94">sponsors</a> for your support! You give me the strength and motivation to keep going!</p>
 <p align="center"> Thanks to you, I can help others create their ideal projects!</p>
 <p align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Love-You%20Gesture.png" alt="Love-You Gesture" width="60px" height="60px" /></picture><p>
+````
