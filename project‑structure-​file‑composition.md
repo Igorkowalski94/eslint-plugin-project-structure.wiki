@@ -12,7 +12,7 @@
   <picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Cloud.png" alt="Cloud" width="19" height="19" /></picture>
 </p>
 
-<h1 align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/File%20Folder.png" alt="Folder" width="60" height="60" /></picture><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Owl.png" alt="Owl" width="60" height="60" /></picture><br>project&#8209;structure/&#8203;naming&#8209;rules</h1>
+<h1 align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/File%20Folder.png" alt="Folder" width="60" height="60" /></picture><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Owl.png" alt="Owl" width="60" height="60" /></picture><br>project&#8209;structure/&#8203;file&#8209;composition</h1>
 <p align="center">Enforce advanced naming rules and prohibit the use of given selectors in a given file.</p>
 <p align="center">Have full control over what your file can contain and the naming conventions it must follow.</p>
 
@@ -28,15 +28,15 @@
 
 <h4><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Rocket.png" alt="Rocket" width="35" height="35" /></picture> Features:</h4>
 
-- Naming validation.
-- Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableCallExpression`, `variableTaggedTemplateExpression`, `variableMemberExpression`.
-- Naming rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
+- File composition validation.
+- Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableCallExpression`, `variableTaggedTemplateExpression`.
+- Rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
 - Prohibit the use of given selectors in a given file. For example, `**/*.consts.ts` files can only contain variables, `**/*.types.ts` files can only contain enums, interfaces and types.
-- Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
 - Enforcing a maximum of one main function/class per file.
-- Different name rules for different files.
-- Regex validation.
+- Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
+- Selector name regex validation.
 - Build in case validation.
+- Different rules for different files.
 - An option to create a separate configuration file with TypeScript support.
 
 ## 📋 General information
@@ -65,7 +65,7 @@ Leave a ⭐ and share the link with your friends.<br>
 - [API](#api)
   - [filesRules](#files-rules)
     - [filePattern](#file-pattern)
-    - [fileExportsRules, fileRootRules, fileRules](#file-rules)
+    - [fileExportRules, fileRootRules, fileRules](#file-rules)
       - [allowOnlySpecifiedSelectors](#allow-only-specified-selectors)
       - [errors](#errors)
       - [selector](#selector)
@@ -131,29 +131,29 @@ export default tseslint.config(
 
 ### Step 2
 
-Create a `namingRules.mjs` in the root of your project.
+Create a `fileComposition.mjs` in the root of your project.
 
 > [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
 
 > [!NOTE]  
->  `namingRules.json` and `namingRules.yaml` are also supported. See an example in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
+>  `fileComposition.json` and `fileComposition.yaml` are also supported. See an example in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
 
 #### Example:
 
 ```mjs
 // @ts-check
 
-import { createNamingRules } from "eslint-plugin-project-structure";
+import { createFileComposition } from "eslint-plugin-project-structure";
 
-export const namingRulesConfig = createNamingRules({
+export const fileCompositionConfig = createFileComposition({
   filesRules: [
     // In this example, we want all `.consts.ts` files to adhere to the following rules:
     // - They may only export variables that adhere to `{SNAKE_CASE}`.
     // - The file may contain all other selectors, but non-exported variables must adhere to `{camelCase}`.
     {
       filePattern: "**/*.consts.ts",
-      fileExportsRules: {
+      fileExportRules: {
         allowOnlySpecifiedSelectors: true,
         rules: [
           {
@@ -192,7 +192,7 @@ export const namingRulesConfig = createNamingRules({
           },
         ],
       },
-      fileExportsRules: {
+      fileExportRules: {
         allowOnlySpecifiedSelectors: true,
         errors: {
           variable: "Move all variables to .consts.ts file.",
@@ -233,7 +233,7 @@ export const namingRulesConfig = createNamingRules({
 // Satisfies fileRules format = "{camelCase}"
 const variable1 = "";
 
-// Satisfies fileExportsRules format = "{SNAKE_CASE}"
+// Satisfies fileExportRules format = "{SNAKE_CASE}"
 export const VARIABLE_2 = "";
 ```
 
@@ -253,20 +253,20 @@ interface Return {
   email: string;
 }
 
-// Satisfies fileExportsRules format = "{FileName}Props"
+// Satisfies fileExportRules format = "{FileName}Props"
 export interface TransformUserDataProps {
   name: number;
   surname: number;
   email: string;
 }
 
-// Satisfies fileExportsRules format = "{file_name}_return"
+// Satisfies fileExportRules format = "{file_name}_return"
 export interface transform_user_data_return {
   fullName: string;
   email: string;
 }
 
-// Satisfies fileExportsRules format = "{fileName}"
+// Satisfies fileExportRules format = "{fileName}"
 export const transformUserData = ({
   name,
   surname,
@@ -284,7 +284,7 @@ export const transformUserData = ({
 
 ## ⚙️ API <a id="api"></a>
 
-### `filesRules: FileNamingRules[]` <a id="files-rules"></a>
+### `filesRules: FilesRules[]` <a id="files-rules"></a>
 
 A place where you can add rules for a given file.
 
@@ -413,9 +413,9 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 { "filePattern": ["**/*.js", ["**/*.ts", "!(**/index.ts)"]] }
 ```
 
-### `fileExportRules, fileRootRules, fileRules?: NamingRule[] | NamingRuleObject` <a id="file-rules"></a>
+### `fileExportRules, fileRootRules, fileRules?: FileRule[] | FileRuleObject` <a id="file-rules"></a>
 
-The plugin allows setting rules for exported [selectors](#selector) via `fileExportsRules`, [selectors](#selector) in the root of the file via `fileRootRules` and nested/all [selectors](#selector) in the file via `fileRules`. They can be used together in combination.
+The plugin allows setting rules for exported [selectors](#selector) via `fileExportRules`, [selectors](#selector) in the root of the file via `fileRootRules` and nested/all [selectors](#selector) in the file via `fileRules`. They can be used together in combination.
 
 There are two types of notations available:
 
@@ -425,7 +425,7 @@ There are two types of notations available:
 ```jsonc
 {
   "filePattern": "*",
-  "fileExportsRules": {
+  "fileExportRules": {
     "allowOnlySpecifiedSelectors": true,
     "errors": {},
     "rules": []
@@ -446,7 +446,7 @@ There are two types of notations available:
 ```jsonc
 {
   "filePattern": "*",
-  "fileExportsRules": [],
+  "fileExportRules": [],
   "fileRootRules": [],
   "fileRules": []
 }
@@ -483,7 +483,6 @@ Available only when [allowOnlySpecifiedSelectors](#allow-only-specified-selector
       "variable": "We keep all variables in .consts.ts files to maintain organization and readability ...",
       "variableCallExpression": "...",
       "variableTaggedTemplateExpression": "...",
-      "variableMemberExpression": "...",
       "class": "...",
       "function": "...",
       "interface": "...",
@@ -509,7 +508,6 @@ Available selectors:
 - `"variable"`
 - `"variableCallExpression"`
 - `"variableTaggedTemplateExpression"`
-- `"variableMemberExpression"`
 
 ```jsonc
 {
