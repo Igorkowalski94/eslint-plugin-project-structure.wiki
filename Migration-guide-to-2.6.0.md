@@ -201,13 +201,13 @@ where removing or editing one feature triggers a chain reaction that impacts the
 
 <h4><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Rocket.png" alt="Rocket" width="35" height="35" /></picture> Features:</h4>
 
-- Naming validation.
+- File composition validation.
 - Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableCallExpression`, `variableTaggedTemplateExpression`.
-- Naming rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
+- Rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
 - Prohibit the use of given selectors in a given file. For example, `**/*.consts.ts` files can only contain variables, `**/*.types.ts` files can only contain enums, interfaces and types.
-- Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
 - Enforcing a maximum of one main function/class per file.
-- Different name rules for different files.
-- Regex validation.
+- Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
+- Selector name regex validation.
 - Build in case validation.
+- Different rules for different files.
 - An option to create a separate configuration file with TypeScript support.
