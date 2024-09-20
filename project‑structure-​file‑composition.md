@@ -104,7 +104,7 @@ Add the following lines to `eslint.config.mjs`.
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import { projectStructurePlugin } from "eslint-plugin-project-structure";
-import { namingRulesConfig } from "./namingRules.mjs";
+import { fileCompositionConfig } from "./fileComposition.mjs";
 
 export default tseslint.config(
   eslint.configs.recommended,
@@ -116,9 +116,9 @@ export default tseslint.config(
     },
     rules: {
       // If you have many rules in a separate file.
-      "project-structure/naming-rules": ["error", namingRulesConfig],
+      "project-structure/file-composition": ["error", fileCompositionConfig],
       // If you have only a few rules.
-      "project-structure/naming-rules": [
+      "project-structure/file-composition": [
         "error",
         {
           // Config
