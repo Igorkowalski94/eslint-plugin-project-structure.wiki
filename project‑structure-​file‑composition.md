@@ -524,20 +524,56 @@ Available selectors:
   "fileRules": [
     { "selector": ["function", "arrowFunction"] },
     { "selector": "variable" },
-    { "selector": "variableExpression" },
+    { "selector": "variableExpression" }
+  ]
+}
+```
+
+#### `selector: { type: "variableExpression"; limitTo: string | string[]; }`
+
+You can restrict `variableExpression` to specific names.
+
+`limitTo` is treated as a regular expression.
+
+The following improvements are automatically added to the regular expression:
+
+- Regular expression is automatically wrapped in `^$`.
+- All `*` characters will be converted to `(([^/]*)+)` (wildcard).
+  If you want original behavior, use the following notation `**`.
+
+```jsonc
+{
+  "filePattern": "**/*.tsx",
+  "fileRules": [
+    // variableExpression with name `styled` should follow {PascalCase}.
     {
       "selector": { "type": "variableExpression", "limitTo": "styled" },
       "format": "{PascalCase}"
     },
+    // variableExpression with name `css` should follow {camelCase}.
     {
       "selector": {
         "type": "variableExpression",
         "limitTo": ["css"]
       },
       "format": "{camelCase}"
+    },
+    // All variableExpressions except `styled` and `css` should follow {snake_case}.
+    {
+      "selector": {
+        "type": "variableExpression",
+        "limitTo": "(?!^(styled|css)$)*"
+      },
+      "format": "{snake_case}"
     }
   ]
 }
+```
+
+```ts
+const VariableName = styled.div``;
+const variableName = css();
+const variable_name = someFn();
 ```
 
 ### `filenamePartsToRemove?: string | string[]` <a id="filename-parts-to-remove"></a>
@@ -568,7 +604,9 @@ It is treated as a regular expression. If the [selector](#selector) name matches
 
 The following improvements are automatically added to the regular expression:
 
-- regular expression is automatically wrapped in `^$`.
+- Regular expression is automatically wrapped in `^$`.
+- All `*` characters will be converted to `(([^/]*)+)` (wildcard).
+  If you want original behavior, use the following notation `**`.
 
 > [!NOTE]
 > If you do not specify `format`, the default value is [{camelCase}](#camel-case).
