@@ -408,7 +408,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 { "filePattern": ["**/*.js", ["**/*.ts", "!(**/index.ts)"]] }
 ```
 
-### `rootSelectorsLimits: {selector: SelectorType | SelectorType[]; limit: number;}` <a id="root-selectors-limits"></a>
+### `rootSelectorsLimits: {selector: SelectorType | SelectorType[]; limit: number;}[]` <a id="root-selectors-limits"></a>
 
 The ability to set a specific limit on the occurrence of certain selectors in the root of a given file.
 
@@ -417,9 +417,9 @@ The ability to set a specific limit on the occurrence of certain selectors in th
   "filePattern": "**/*.tsx",
   "rootSelectorsLimits": [
     // The number of all arrowFunctions in the root of the file cannot exceed 1.
-    { "selector": "arrowFunction", "limit": 1 },
+    { "selector": "arrowFunction", "limitTo": 1 },
     // The number of all types and interfaces in the root of the file cannot exceed 2.
-    { "selector": ["interface", "type"], "limit": 2 }
+    { "selector": ["interface", "type"], "limitTo": 2 }
   ]
 }
 ```
