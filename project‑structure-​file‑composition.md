@@ -29,10 +29,11 @@
 <h4><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Rocket.png" alt="Rocket" width="35" height="35" /></picture> Features:</h4>
 
 - File composition validation.
-- Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableCallExpression`, `variableTaggedTemplateExpression`.
+- Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableExpression`.
 - Rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
 - Prohibit the use of given selectors in a given file. For example, `**/*.consts.ts` files can only contain variables, `**/*.types.ts` files can only contain enums, interfaces and types.
 - Enforcing a maximum of one main function/class per file.
+- The ability to set a specific limit on the occurrence of certain selectors in the root of a given file.
 - Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
 - Selector name regex validation.
 - Build in case validation.
@@ -65,6 +66,7 @@ Leave a ⭐ and share the link with your friends.<br>
 - [API](#api)
   - [filesRules](#files-rules)
     - [filePattern](#file-pattern)
+    - [rootSelectorsLimits](#root-selectors-limits)
     - [fileExportRules, fileRootRules, fileRules](#file-rules)
       - [allowOnlySpecifiedSelectors](#allow-only-specified-selectors)
       - [errors](#errors)
@@ -170,7 +172,7 @@ export const fileCompositionConfig = createFileComposition({
       ],
     },
     // In this example, we want all `.js` files or all `.ts` files, except `index.ts`, to adhere to the following rules:
-    // - They may contain at most two types or interfaces that match `Props` or `Return`.
+    // - They may contain at most two types or interfaces that match `Props`, `Return`, `{FileName}Props` or `{file_name}_return`.
     // - They may export at most two types or interfaces that match `{FileName}Props` or `{file_name}_return`.
     // - They may export at most one arrowFunction that follows `{fileName}`.
     // - All nested arrowFunctions and variables must follow `{camelCase}`.
@@ -179,6 +181,12 @@ export const fileCompositionConfig = createFileComposition({
     // - All other selectors not specified in the rules for this file are prohibited.
     {
       filePattern: ["**/*.js", ["**/*.ts", "!(**/index.ts)"]],
+      rootSelectorsLimits: [
+        {
+          selector: ["interface", "type"],
+          limitTo: 2,
+        },
+      ],
       fileRootRules: {
         allowOnlySpecifiedSelectors: true,
         errors: {
@@ -240,8 +248,8 @@ export const VARIABLE_2 = "";
 ```ts
 // File transformUserData.ts
 
-// Satisfies fileRootRules format = "Props"
-interface Props {
+// Satisfies fileExportRules format = "{FileName}Props"
+export interface TransformUserDataProps {
   name: number;
   surname: number;
   email: string;
@@ -253,25 +261,12 @@ interface Return {
   email: string;
 }
 
-// Satisfies fileExportRules format = "{FileName}Props"
-export interface TransformUserDataProps {
-  name: number;
-  surname: number;
-  email: string;
-}
-
-// Satisfies fileExportRules format = "{file_name}_return"
-export interface transform_user_data_return {
-  fullName: string;
-  email: string;
-}
-
 // Satisfies fileExportRules format = "{fileName}"
 export const transformUserData = ({
   name,
   surname,
   email,
-}: TransformUserDataProps): transform_user_data_return => {
+}: TransformUserDataProps): Return => {
   // Satisfies fileRules format = "{camelCase}"
   const nestedFunction = () => {};
 
@@ -413,6 +408,22 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 { "filePattern": ["**/*.js", ["**/*.ts", "!(**/index.ts)"]] }
 ```
 
+### `rootSelectorsLimits: {selector: SelectorType | SelectorType[]; limit: number;}` <a id="root-selectors-limits"></a>
+
+The ability to set a specific limit on the occurrence of certain selectors in the root of a given file.
+
+```jsonc
+{
+  "filePattern": "**/*.tsx",
+  "rootSelectorsLimits": [
+    // The number of all arrowFunctions in the root of the file cannot exceed 1.
+    { "selector": "arrowFunction", "limit": 1 },
+    // The number of all types and interfaces in the root of the file cannot exceed 2.
+    { "selector": ["interface", "type"], "limit": 2 }
+  ]
+}
+```
+
 ### `fileExportRules, fileRootRules, fileRules?: FileRule[] | FileRuleObject` <a id="file-rules"></a>
 
 The plugin allows setting rules for exported [selectors](#selector) via `fileExportRules`, [selectors](#selector) in the root of the file via `fileRootRules` and nested/all [selectors](#selector) in the file via `fileRules`. They can be used together in combination.
@@ -481,8 +492,7 @@ Available only when [allowOnlySpecifiedSelectors](#allow-only-specified-selector
       "enum": "We keep all enums in .types.ts files ...",
       "arrowFunction": "We keep all utility functions in the helpers folder ...",
       "variable": "We keep all variables in .consts.ts files to maintain organization and readability ...",
-      "variableCallExpression": "...",
-      "variableTaggedTemplateExpression": "...",
+      "variableExpression": "...",
       "class": "...",
       "function": "...",
       "interface": "...",
@@ -506,15 +516,26 @@ Available selectors:
 - `"interface"`
 - `"enum"`
 - `"variable"`
-- `"variableCallExpression"`
-- `"variableTaggedTemplateExpression"`
+- `"variableExpression"`
 
 ```jsonc
 {
   "filePattern": "**/*.tsx",
   "fileRules": [
     { "selector": ["function", "arrowFunction"] },
-    { "selector": "variable" }
+    { "selector": "variable" },
+    { "selector": "variableExpression" },
+    {
+      "selector": { "type": "variableExpression", "limitTo": "styled" },
+      "format": "{PascalCase}"
+    },
+    {
+      "selector": {
+        "type": "variableExpression",
+        "limitTo": ["css"]
+      },
+      "format": "{camelCase}"
+    }
   ]
 }
 ```
