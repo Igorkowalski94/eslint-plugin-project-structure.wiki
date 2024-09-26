@@ -1,6 +1,6 @@
-# Migration guide to 2.6.0
+# Migration guide to 2.7.0
 
-Version 2.6.0 introduces two new rules and minor configuration improvements.
+Version 2.7.0 introduces two new rules and minor configuration improvements.
 
 A minor configuration fix will be required for version <= 1.4.7.
 
