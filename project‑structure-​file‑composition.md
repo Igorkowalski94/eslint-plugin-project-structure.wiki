@@ -417,9 +417,9 @@ The ability to set a specific limit on the occurrence of certain selectors in th
   "filePattern": "**/*.tsx",
   "rootSelectorsLimits": [
     // The number of all arrowFunctions in the root of the file cannot exceed 1.
-    { "selector": "arrowFunction", "limitTo": 1 },
+    { "selector": "arrowFunction", "limit": 1 },
     // The number of all types and interfaces in the root of the file cannot exceed 2.
-    { "selector": ["interface", "type"], "limitTo": 2 }
+    { "selector": ["interface", "type"], "limit": 2 }
   ]
 }
 ```
