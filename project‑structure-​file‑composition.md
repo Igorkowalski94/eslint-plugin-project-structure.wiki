@@ -617,13 +617,13 @@ The following improvements are automatically added to the regular expression:
   "fileRules": [
     {
       "selector": "arrowFunction",
-      // Arrow functions in .tsx files should meet camelCase or PascalCase.
+      // Arrow functions in `.tsx` files should meet {camelCase} or {PascalCase}.
       "format": ["{camelCase}", "{PascalCase}"]
     },
     {
       "selector": "variable",
-      // Variables in .tsx files should meet SNAKE_CASE.
-      "format": "{SNAKE_CASE}"
+      // Variables in `.tsx` files should meet `use*` for example `useValue`, `useSomeName`.
+      "format": "use*"
     }
   ]
 }
