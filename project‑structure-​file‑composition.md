@@ -249,11 +249,11 @@ export const VARIABLE_2 = "";
 // File transformUserData.ts
 
 // Satisfies fileExportRules format = "{FileName}Props"
-export interface TransformUserDataProps {
+export type TransformUserDataProps = {
   name: number;
   surname: number;
   email: string;
-}
+};
 
 // Satisfies fileRootRules format = "Return"
 interface Return {
