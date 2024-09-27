@@ -44,6 +44,8 @@
 
 🎮[Playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
 
+Check the latest [releases](https://github.com/Igorkowalski94/eslint-plugin-project-structure/releases) and stay updated with new features and changes.
+
 Become part of the community!<br>
 Leave a ⭐ and share the link with your friends.<br>
 
