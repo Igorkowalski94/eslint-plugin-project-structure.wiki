@@ -414,12 +414,32 @@ All duplicate name rules will be ignored:
 
 `children` are automatically sorted to prevent overlap:
 
+From:
+
 ```jsonc
 {
   "children": [
+    { "name": "{camelCase}.ts" },
+    { "name": "Hello.ts" },
+
+    { "name": "*", "children": [{ "name": "hi.js" }] },
     { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
-    // It will be considered before the {camelCase} rule because it is a fixed name.
-    { "name": "folder1", "children": [{ "name": "hi.js" }] }
+    { "name": "folderName", "children": [{ "name": "HELLO.js" }] }
+  ]
+}
+```
+
+To:
+
+```jsonc
+{
+  "children": [
+    { "name": "Hello.ts" },
+    { "name": "{camelCase}.ts" },
+
+    { "name": "folderName", "children": [{ "name": "HELLO.js" }] },
+    { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
+    { "name": "*", "children": [{ "name": "hi.js" }] }
   ]
 }
 ```
