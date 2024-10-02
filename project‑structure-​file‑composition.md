@@ -262,7 +262,7 @@ This way, you can ignore specific folders/files:
     {
       // All `.ts` files from the `components` folders or all `.js` files from the `helpers` folders.
       "filePattern": ["**/components/*.ts", "**/helpers/*.js"],
-      "fileRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{SNAKE_CASE}"
@@ -281,7 +281,7 @@ This way, you can ignore specific folders/files:
   "filesRules": [
     {
       "filePattern": "*",
-      "fileRootRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{SNAKE_CASE}"
@@ -291,7 +291,7 @@ This way, you can ignore specific folders/files:
     {
       // File rule with "**/*.consts.ts" will not be taken into account because file rule with "*" meets the condition.
       "filePattern": "**/*.consts.ts",
-      "fileRootRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{snake_case}"
@@ -308,7 +308,7 @@ This way, you can ignore specific folders/files:
     {
       // File rule with "**/*.consts.ts" will be taken into account because file rule with "*" is below file rule with "**/*.consts.ts".
       "filePattern": "**/*.consts.ts",
-      "fileRootRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{snake_case}"
@@ -317,7 +317,7 @@ This way, you can ignore specific folders/files:
     },
     {
       "filePattern": "*",
-      "fileRootRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{SNAKE_CASE}"
@@ -333,7 +333,7 @@ This way, you can ignore specific folders/files:
   "filesRules": [
     {
       "filePattern": [["*", "!(**/*.consts.ts)"]],
-      "fileRootRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{SNAKE_CASE}"
@@ -343,7 +343,7 @@ This way, you can ignore specific folders/files:
     {
       // File rule with "**/*.consts.ts" will be taken into account because file rule with [["*", "!(**/*.consts.ts)"]] ignores "**/*.consts.ts" pattern.
       "filePattern": "**/*.consts.ts",
-      "fileRootRules": [
+      "rules": [
         {
           "selector": "variable",
           "format": "{snake_case}"
@@ -468,7 +468,7 @@ Available selectors:
 ```jsonc
 {
   "filePattern": "**/*.tsx",
-  "fileRules": [
+  "rules": [
     { "selector": ["function", "arrowFunction"] },
     { "selector": "variable" },
     { "selector": "variableExpression" }
@@ -491,7 +491,7 @@ The following improvements are automatically added to the regular expression:
 ```jsonc
 {
   "filePattern": "**/*.tsx",
-  "fileRules": [
+  "rules": [
     // variableExpression with name `styled` should follow {PascalCase}.
     {
       "selector": { "type": "variableExpression", "limitTo": "styled" },
@@ -532,7 +532,7 @@ The default value is `file`.
 ```jsonc
 {
   "filePattern": "**/*.tsx",
-  "fileRules": [
+  "rules": [
     { "selector": "arrowFunction", "scope": "fileExport" },
     {
       "selector": "variable",
@@ -553,7 +553,7 @@ You can define the order in which your selectors should appear in a given file.
 ```jsonc
 {
   "filePattern": "**/*.tsx",
-  "fileRules": [
+  "rules": [
     {
       "selector": "interface",
       "positionIndex": 0,
@@ -579,7 +579,7 @@ Useful if you use prefixes in your filenames and don't want them to be part of t
 ```jsonc
 {
   "filePattern": "**/*.tsx",
-  "fileRules": [
+  "rules": [
     {
       "selector": "arrowFunction",
       "filenamePartsToRemove": ".react", // ComponentName.react.tsx => ComponentName.tsx
@@ -607,7 +607,7 @@ The following improvements are automatically added to the regular expression:
 ```jsonc
 {
   "filePattern": "**/*.tsx",
-  "fileRules": [
+  "rules": [
     {
       "selector": "arrowFunction",
       // Arrow functions in `.tsx` files should meet {camelCase} or {PascalCase}.
