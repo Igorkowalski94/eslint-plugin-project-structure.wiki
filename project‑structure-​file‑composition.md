@@ -543,9 +543,11 @@ The default value is `file`.
 }
 ```
 
-### `positionIndex?: "fileExport" | "fileRoot" | "file"` <a id="position-index"></a>
+### `positionIndex?: number` <a id="position-index"></a>
 
 You can define the order in which your selectors should appear in a given file.
+
+Applies only to selectors located in the root of the given file or those that are exported.
 
 > [!WARNING]  
 > Use on selectors that will appear only once in a given file.
