@@ -13,8 +13,8 @@
 </p>
 
 <h1 align="center"><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/File%20Folder.png" alt="Folder" width="60" height="60" /></picture><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Owl.png" alt="Owl" width="60" height="60" /></picture><br>project&#8209;structure/&#8203;file&#8209;composition</h1>
-<p align="center">Enforce advanced naming rules and prohibit the use of given selectors in a given file.</p>
-<p align="center">Have full control over what your file can contain and the naming conventions it must follow.</p>
+<p align="center">Compose your ideal files!</p>
+<p align="center">Have full control over the order and quantity of selectors. Define advanced naming conventions and prohibit the use of specific selectors in given files.</p>
 
 <div align="center">
 
@@ -30,11 +30,12 @@
 
 - File composition validation.
 - Supported selectors: `class`, `function`, `arrowFunction`, `type`, `interface`, `enum`, `variable`, `variableExpression`.
+- Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
+- Prohibit the use of given selectors in a given file. For example, `**/*.consts.ts` files can only contain variables, `**/*.types.ts` files can only contain interfaces and types.
+- Define the order in which your selectors should appear in a given file. Support for `--fix` to automatically correct the order.
 - Rules for exported selectors, selectors in the root of the file and nested/all selectors in the file. They can be used together in combination.
-- Prohibit the use of given selectors in a given file. For example, `**/*.consts.ts` files can only contain variables, `**/*.types.ts` files can only contain enums, interfaces and types.
 - Enforcing a maximum of one main function/class per file.
 - The ability to set a specific limit on the occurrence of certain selectors in the root of a given file.
-- Inheriting the filename as the selector name. Option to add your own prefixes/suffixes, change the case, or remove parts of the filename.
 - Selector name regex validation.
 - Build in case validation.
 - Different rules for different files.
@@ -69,10 +70,11 @@ Leave a ⭐ and share the link with your friends.<br>
   - [filesRules](#files-rules)
     - [filePattern](#file-pattern)
     - [rootSelectorsLimits](#root-selectors-limits)
-    - [fileExportRules, fileRootRules, fileRules](#file-rules)
-      - [allowOnlySpecifiedSelectors](#allow-only-specified-selectors)
-      - [errors](#errors)
+    - [allowOnlySpecifiedSelectors](#allow-only-specified-selectors)
+    - [rules](#rules)
       - [selector](#selector)
+      - [scope](#scope)
+      - [positionIndex](#position-index)
       - [filenamePartsToRemove](#filename-parts-to-remove)
       - [format](#format)
   - [regexParameters](#regex-parameters)
@@ -145,6 +147,50 @@ Create a `fileComposition.mjs` in the root of your project.
 
 #### Example:
 
+```ts
+// File transformUserData.ts
+
+// Let's assume we want all `.ts` files to have the following rules:
+
+// In the root of the file, there may be an `interface` or a `type` that must follow `{FileName}Props`, or simply `Props` if it is not exported.
+// This selector must always be in the 0 position in the file, excluding imports.
+export type TransformUserDataProps = {
+  name: number;
+  surname: number;
+  email: string;
+};
+
+// In the root of the file, there may be an `interface` or a `type` that must follow `{FileName}Return`, or simply `Return` if it is not exported.
+// This selector must always be in the 1 position in the file, excluding imports.
+interface Return {
+  fullName: string;
+  email: string;
+}
+
+// In the root of the file, there may be only one main `arrowFunction` that must follow `{filename}`.
+// This selector must always be in the 2 position in the file, excluding imports.
+export const transformUserData = ({
+  name,
+  surname,
+  email,
+}: TransformUserDataProps): Return => {
+  // Nested arrowFunctions must follow 'camelCase'.
+  const nestedFunction = () => {};
+  // Nested variables must follow 'camelCase'.
+  const nestedVariable = "";
+
+  //All nested selectors that are not specified in the rules are allowed.
+
+  return {
+    fullName: `${name} ${surname}`,
+    email,
+  };
+};
+
+// All root/exported selectors that are not specified in the rules are prohibited.
+// The file may contain at most one `arrowFunction` and at most two `types`/`interfaces`.
+```
+
 ```mjs
 // @ts-check
 
@@ -152,131 +198,51 @@ import { createFileComposition } from "eslint-plugin-project-structure";
 
 export const fileCompositionConfig = createFileComposition({
   filesRules: [
-    // In this example, we want all `.consts.ts` files to adhere to the following rules:
-    // - They may only export variables that adhere to `{SNAKE_CASE}`.
-    // - The file may contain all other selectors, but non-exported variables must adhere to `{camelCase}`.
     {
-      filePattern: "**/*.consts.ts",
-      fileExportRules: {
-        allowOnlySpecifiedSelectors: true,
-        rules: [
-          {
-            selector: "variable",
-            format: "{SNAKE_CASE}",
-          },
-        ],
+      filePattern: "**/*.ts",
+      allowOnlySpecifiedSelectors: {
+        fileRoot: true,
+        fileExport: true,
+        file: false,
       },
-      fileRules: [
-        {
-          selector: "variable",
-          format: "{camelCase}",
-        },
-      ],
-    },
-    // In this example, we want all `.js` files or all `.ts` files, except `index.ts`, to adhere to the following rules:
-    // - They may contain at most two types or interfaces that match `Props`, `Return`, `{FileName}Props` or `{file_name}_return`.
-    // - They may export at most two types or interfaces that match `{FileName}Props` or `{file_name}_return`.
-    // - They may export at most one arrowFunction that follows `{fileName}`.
-    // - All nested arrowFunctions and variables must follow `{camelCase}`.
-    // - If a variable is used at the root of our file, an error will appear indicating that it should be moved to a `.consts.ts` file.
-    // - If a arrowFunction is used at the root of our file, an error will appear indicating that it should be moved to a `helpers` folder.
-    // - All other selectors not specified in the rules for this file are prohibited.
-    {
-      filePattern: ["**/*.js", ["**/*.ts", "!(**/index.ts)"]],
-      rootSelectorsLimits: [
+      rootSelectorsLimits: [{ selector: ["interface", "type"], limit: 2 }],
+      rules: [
         {
           selector: ["interface", "type"],
-          limitTo: 2,
+          scope: "fileExport",
+          positionIndex: 0,
+          format: "{FileName}Props",
         },
+        {
+          selector: ["interface", "type"],
+          scope: "fileRoot",
+          positionIndex: 0,
+          format: "Props",
+        },
+        {
+          selector: ["interface", "type"],
+          scope: "fileExport",
+          positionIndex: 1,
+          format: "{FileName}Return",
+        },
+        {
+          selector: ["interface", "type"],
+          scope: "fileRoot",
+          positionIndex: 1,
+          format: "Return",
+        },
+        {
+          selector: "arrowFunction",
+          scope: "fileExport",
+          positionIndex: 2,
+          format: "{fileName}",
+        },
+        { selector: "arrowFunction", format: "{camelCase}" },
+        { selector: "variable", format: "{camelCase}" },
       ],
-      fileRootRules: {
-        allowOnlySpecifiedSelectors: true,
-        errors: {
-          variable: "Move all variables to .consts file.",
-          arrowFunction: "We keep all utility functions in the helpers folder.",
-        },
-        rules: [
-          {
-            selector: ["interface", "type"],
-            format: ["Props", "Return"],
-          },
-        ],
-      },
-      fileExportRules: {
-        allowOnlySpecifiedSelectors: true,
-        errors: {
-          variable: "Move all variables to .consts.ts file.",
-        },
-        rules: [
-          {
-            selector: "arrowFunction",
-            format: "{fileName}",
-          },
-          {
-            selector: ["interface", "type"],
-            format: ["{FileName}Props", "{file_name}_return"],
-          },
-        ],
-      },
-      fileRules: {
-        allowOnlySpecifiedSelectors: true,
-        rules: [
-          {
-            selector: "arrowFunction",
-            format: "{camelCase}",
-          },
-
-          {
-            selector: "variable",
-            format: "{camelCase}",
-          },
-        ],
-      },
     },
   ],
 });
-```
-
-```ts
-// File transformUserData.consts.ts
-
-// Satisfies fileRules format = "{camelCase}"
-const variable1 = "";
-
-// Satisfies fileExportRules format = "{SNAKE_CASE}"
-export const VARIABLE_2 = "";
-```
-
-```ts
-// File transformUserData.ts
-
-// Satisfies fileExportRules format = "{FileName}Props"
-export type TransformUserDataProps = {
-  name: number;
-  surname: number;
-  email: string;
-};
-
-// Satisfies fileRootRules format = "Return"
-interface Return {
-  fullName: string;
-  email: string;
-}
-
-// Satisfies fileExportRules format = "{fileName}"
-export const transformUserData = ({
-  name,
-  surname,
-  email,
-}: TransformUserDataProps): Return => {
-  // Satisfies fileRules format = "{camelCase}"
-  const nestedFunction = () => {};
-
-  return {
-    fullName: `${name} ${surname}`,
-    email,
-  };
-};
 ```
 
 ## ⚙️ API <a id="api"></a>
@@ -426,82 +392,60 @@ The ability to set a specific limit on the occurrence of certain selectors in th
 }
 ```
 
-### `fileExportRules, fileRootRules, fileRules?: FileRule[] | FileRuleObject` <a id="file-rules"></a>
-
-The plugin allows setting rules for exported [selectors](#selector) via `fileExportRules`, [selectors](#selector) in the root of the file via `fileRootRules` and nested/all [selectors](#selector) in the file via `fileRules`. They can be used together in combination.
-
-There are two types of notations available:
-
-- An object if you need additional options such as [allowOnlySpecifiedSelectors](#allow-only-specified-selectors), [errors](#errors).
-- An array if you don't need the additional options.
-
-```jsonc
-{
-  "filePattern": "*",
-  "fileExportRules": {
-    "allowOnlySpecifiedSelectors": true,
-    "errors": {},
-    "rules": []
-  },
-  "fileRootRules": {
-    "allowOnlySpecifiedSelectors": true,
-    "errors": {},
-    "rules": []
-  },
-  "fileRules": {
-    "allowOnlySpecifiedSelectors": true,
-    "errors": {},
-    "rules": []
-  }
-}
-```
-
-```jsonc
-{
-  "filePattern": "*",
-  "fileExportRules": [],
-  "fileRootRules": [],
-  "fileRules": []
-}
-```
-
-### `allowOnlySpecifiedSelectors?: boolean` <a id="allow-only-specified-selectors"></a>
+### `allowOnlySpecifiedSelectors?: boolean | AllowOnlySpecifiedSelectors` <a id="allow-only-specified-selectors"></a>
 
 With `allowOnlySpecifiedSelectors`, you can prohibit the use of selectors that you haven’t explicitly specified for the file.
 
+The default value is `false`.
+
 ```jsonc
 {
   "filePattern": "*",
-  "fileRules": {
-    "allowOnlySpecifiedSelectors": true,
-    "rules": []
+  "allowOnlySpecifiedSelectors": true
+}
+```
+
+```jsonc
+{
+  "filePattern": "*",
+  "allowOnlySpecifiedSelectors": {
+    "fileExport": true, // Default value, you do not need to specify it.
+    "fileRoot": true, // Default value, you do not need to specify it.
+    "file": false
   }
 }
 ```
 
-### `errors?: Record<Selector, string>` <a id="errors"></a>
-
-Additional errors for individual selectors. Useful if you want to provide more information to your team members and explain why a particular selector is prohibited in a given file.
-
-Available only when [allowOnlySpecifiedSelectors](#allow-only-specified-selectors) is set to `true`.
+You can define global errors or precise ones for a given [scope](#scope).
 
 ```jsonc
 {
   "filePattern": "*",
-  "fileRules": {
-    "allowOnlySpecifiedSelectors": true,
+  "allowOnlySpecifiedSelectors": {
     "errors": {
-      "enum": "We keep all enums in .types.ts files ...",
-      "arrowFunction": "We keep all utility functions in the helpers folder ...",
-      "variable": "We keep all variables in .consts.ts files to maintain organization and readability ...",
-      "variableExpression": "...",
-      "class": "...",
-      "function": "...",
-      "interface": "...",
-      "type": "..."
+      "function": "We prefer using arrow functions ..."
     },
-    "rules": []
+    "fileExport": {
+      "arrowFunction": "Exporting arrowFunctions is prohibited ..."
+    },
+    "fileRoot": {
+      "arrowFunction": "arrowFunctions in the root of the file are prohibited ..."
+    },
+    "file": {
+      "arrowFunction": "Nested arrowFunctions are prohibited ..."
+    }
   }
+}
+```
+
+### `rules?: FileRule[]` <a id="rules"></a>
+
+The place where you add the rules that selectors for a given file must follow.
+
+```jsonc
+{
+  "filePattern": "*",
+  "rules": []
 }
 ```
 
@@ -511,14 +455,14 @@ Here you define the selector or selectors you are interested in.
 
 Available selectors:
 
-- `"class"`
-- `"function"`
-- `"arrowFunction"`
-- `"type"`
-- `"interface"`
-- `"enum"`
-- `"variable"`
-- `"variableExpression"`
+- `class`
+- `function`
+- `arrowFunction`
+- `type`
+- `interface`
+- `enum`
+- `variable`
+- `variableExpression`
 
 ```jsonc
 {
@@ -576,6 +520,52 @@ The following improvements are automatically added to the regular expression:
 const VariableName = styled.div``;
 const variableName = css();
 const variable_name = someFn();
+```
+
+### `scope?: "fileExport" | "fileRoot" | "file"` <a id="scope"></a>
+
+Here you define the scope of your rule.
+
+The default value is `file`.
+
+```jsonc
+{
+  "filePattern": "**/*.tsx",
+  "fileRules": [
+    { "selector": "arrowFunction", "scope": "fileExport" },
+    {
+      "selector": "variable",
+      "scope": "file" // Default value, you do not need to specify it.
+    },
+    { "selector": "interface", "scope": "fileRoot" }
+  ]
+}
+```
+
+### `positionIndex?: "fileExport" | "fileRoot" | "file"` <a id="position-index"></a>
+
+You can define the order in which your selectors should appear in a given file.
+
+> [!WARNING]  
+> Use on selectors that will appear only once in a given file.
+
+```jsonc
+{
+  "filePattern": "**/*.tsx",
+  "fileRules": [
+    {
+      "selector": "interface",
+      "positionIndex": 0,
+      "format": "{PascalCase}Props"
+    },
+    {
+      "selector": "interface",
+      "positionIndex": 1,
+      "format": "{PascalCase}Return"
+    },
+    { "selector": "arrowFunction", "positionIndex": 2 }
+  ]
+}
 ```
 
 ### `filenamePartsToRemove?: string | string[]` <a id="filename-parts-to-remove"></a>
