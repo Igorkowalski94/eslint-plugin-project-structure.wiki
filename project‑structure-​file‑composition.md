@@ -168,7 +168,7 @@ interface Return {
   email: string;
 }
 
-// In the root of the file, there may be only one main `arrowFunction` that must follow `{filename}`.
+// In the root of the file, there may be only one main `arrowFunction` that must follow `{fileName}`.
 // This selector must always be in the 2 position in the file, excluding imports.
 export const transformUserData = ({
   name,
