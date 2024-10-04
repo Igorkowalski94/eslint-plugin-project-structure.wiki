@@ -523,9 +523,14 @@ const variableName = css();
 const variable_name = someFn();
 ```
 
-### `scope?: "fileExport" | "fileRoot" | "file"` <a id="scope"></a>
+### `scope?: "fileExport" | "fileRoot" | "file" | ("fileExport" | "fileRoot" | "file")[]` <a id="scope"></a>
 
 Here you define the scope of your rule.
+
+- If `file` is used with `fileRoot` or `fileExport` rules, it will refer to nested selectors.
+- If `file` is used without `fileRoot` or `fileExport` rules, it will refer to all selectors.
+- If `fileRoot` is used with `fileExport` rules, it will refer to non-exported selectors in the root file.
+- If `fileRoot` is used without `fileExport` rules, it will refer to selectors in the root file.
 
 The default value is `file`.
 
@@ -533,7 +538,7 @@ The default value is `file`.
 {
   "filePattern": "**/*.tsx",
   "rules": [
-    { "selector": "arrowFunction", "scope": "fileExport" },
+    { "selector": "arrowFunction", "scope": ["fileExport", "fileRoot"] },
     {
       "selector": "variable",
       "scope": "file" // Default value, you do not need to specify it.
