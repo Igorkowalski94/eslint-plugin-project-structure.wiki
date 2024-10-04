@@ -523,9 +523,11 @@ const variableName = css();
 const variable_name = someFn();
 ```
 
-### `scope?: "fileExport" | "fileRoot" | "file" | ("fileExport" | "fileRoot" | "file")[]` <a id="scope"></a>
+### `scope?: Scope | Scope[]` <a id="scope"></a>
 
 Here you define the scope of your rule.
+
+Available options: `file`,`fileRoot`, `fileExport`.
 
 - If `file` is used with `fileRoot` or `fileExport` rules, it will refer to nested selectors.
 - If `file` is used without `fileRoot` or `fileExport` rules, it will refer to all selectors.
