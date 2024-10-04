@@ -531,8 +531,8 @@ Available options: `file`,`fileRoot`, `fileExport`.
 
 - If `file` is used with `fileRoot` or `fileExport` rules, it will refer to nested selectors.
 - If `file` is used without `fileRoot` or `fileExport` rules, it will refer to all selectors.
-- If `fileRoot` is used with `fileExport` rules, it will refer to non-exported selectors in the root file.
-- If `fileRoot` is used without `fileExport` rules, it will refer to selectors in the root file.
+- If `fileRoot` is used with `fileExport` rules, it will refer to non-exported selectors in the root of the file.
+- If `fileRoot` is used without `fileExport` rules, it will refer to selectors in the root of the file.
 
 The default value is `file`.
 
