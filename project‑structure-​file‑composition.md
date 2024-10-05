@@ -527,7 +527,7 @@ const variable_name = someFn();
 
 Here you define the scope of your rule.
 
-Available options: `fileExport`, `fileRoot`, `file`,
+Available options: `fileExport`, `fileRoot`, `file`.
 
 - If `fileRoot` is used with `fileExport` rules, it will refer to non-exported selectors in the root of the file.
 - If `fileRoot` is used without `fileExport` rules, it will refer to all selectors in the root of the file.
