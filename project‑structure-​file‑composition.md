@@ -527,12 +527,13 @@ const variable_name = someFn();
 
 Here you define the scope of your rule.
 
-Available options: `file`,`fileRoot`, `fileExport`.
+Available options: `fileExport`, `fileRoot`, `file`,
 
-- If `file` is used with `fileRoot` or `fileExport` rules, it will refer to nested selectors.
-- If `file` is used without `fileRoot` or `fileExport` rules, it will refer to all selectors.
 - If `fileRoot` is used with `fileExport` rules, it will refer to non-exported selectors in the root of the file.
-- If `fileRoot` is used without `fileExport` rules, it will refer to selectors in the root of the file.
+- If `fileRoot` is used without `fileExport` rules, it will refer to all selectors in the root of the file.
+- If `file` is used with `fileRoot` rules, it will refer to nested selectors.
+- If `file` is used with `fileExport` rules, it will refer to nested selectors and non-exported selectors in the root of the file.
+- If `file` is used without `fileExport`and `fileRoot` rules, it will refer to all selectors in the file.
 
 The default value is `file`.
 
