@@ -555,7 +555,7 @@ The default value is `file`.
 
 You can define the order in which your selectors should appear in a given file.
 
-Applies only to selectors located in the root of the given file or those that are exported.
+Applies only to selectors located in the root of the given file.
 
 > [!WARNING]  
 > Use on selectors that will appear only once in a given file.
