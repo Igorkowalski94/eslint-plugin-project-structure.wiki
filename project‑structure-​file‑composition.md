@@ -566,19 +566,19 @@ Applies only to selectors located in the root of the given file.
   "rules": [
     {
       "selector": "interface",
-      "scope": "fileRoot",
+      "scope": ["fileExport", "fileRoot"],
       "positionIndex": 0,
       "format": "{PascalCase}Props"
     },
     {
       "selector": "interface",
-      "scope": "fileRoot",
+      "scope": ["fileExport", "fileRoot"],
       "positionIndex": 1,
       "format": "{PascalCase}Return"
     },
     {
       "selector": "arrowFunction",
-      "scope": "fileRoot",
+      "scope": "fileExport",
       "positionIndex": 2,
       "format": "{FileName}"
     }
