@@ -566,15 +566,22 @@ Applies only to selectors located in the root of the given file.
   "rules": [
     {
       "selector": "interface",
+      "scope": "fileRoot",
       "positionIndex": 0,
       "format": "{PascalCase}Props"
     },
     {
       "selector": "interface",
+      "scope": "fileRoot",
       "positionIndex": 1,
       "format": "{PascalCase}Return"
     },
-    { "selector": "arrowFunction", "positionIndex": 2 }
+    {
+      "selector": "arrowFunction",
+      "scope": "fileRoot",
+      "positionIndex": 2,
+      "format": "{FileName}"
+    }
   ]
 }
 ```
