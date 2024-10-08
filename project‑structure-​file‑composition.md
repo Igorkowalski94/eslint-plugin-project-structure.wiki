@@ -189,7 +189,7 @@ export const transformUserData = ({
 };
 
 // All root/exported selectors that are not specified in the rules are prohibited.
-// The file may contain at most one `arrowFunction` and at most two `types`/`interfaces`.
+// The file may contain at most one main `arrowFunction` and at most two `types`/`interfaces`.
 ```
 
 ```mjs
@@ -204,7 +204,7 @@ export const fileCompositionConfig = createFileComposition({
       allowOnlySpecifiedSelectors: {
         fileRoot: true,
         fileExport: true,
-        file: false,
+        nestedSelectors: false,
       },
       rootSelectorsLimits: [{ selector: ["interface", "type"], limit: 2 }],
       rules: [
@@ -238,8 +238,16 @@ export const fileCompositionConfig = createFileComposition({
           positionIndex: 2,
           format: "{fileName}",
         },
-        { selector: "arrowFunction", format: "{camelCase}" },
-        { selector: "variable", format: "{camelCase}" },
+        {
+          selector: "arrowFunction",
+          scope: "nestedSelectors",
+          format: "{camelCase}",
+        },
+        {
+          selector: "variable",
+          scope: "nestedSelectors",
+          format: "{camelCase}",
+        },
       ],
     },
   ],
@@ -412,7 +420,7 @@ The default value is `false`.
   "allowOnlySpecifiedSelectors": {
     "fileExport": true, // Default value, you do not need to specify it.
     "fileRoot": true, // Default value, you do not need to specify it.
-    "file": false
+    "nestedSelectors": false
   }
 }
 ```
@@ -432,7 +440,7 @@ You can define global errors or precise ones for a given [scope](#scope).
     "fileRoot": {
       "arrowFunction": "arrowFunctions in the root of the file are prohibited ..."
     },
-    "file": {
+    "nestedSelectors": {
       "arrowFunction": "Nested arrowFunctions are prohibited ..."
     }
   }
@@ -527,15 +535,12 @@ const variable_name = someFn();
 
 Here you define the scope of your rule.
 
-Available options: `fileExport`, `fileRoot`, `file`.
+Available options: `fileExport`, `fileRoot`, `nestedSelectors`, `file`.
 
-- If `fileRoot` is used with `fileExport` rules, it will refer to non-exported selectors in the root of the file.
-- If `fileRoot` is used without `fileExport` rules, it will refer to all selectors in the root of the file.
-- If `file` is used with `fileRoot` rules, it will refer to nested selectors.
-- If `file` is used with `fileExport` rules, it will refer to nested selectors and non-exported selectors in the root of the file.
-- If `file` is used without `fileExport`and `fileRoot` rules, it will refer to all selectors in the file.
-
-The default value is `file`.
+- `file` (default) refers to all selectors in the file and is a shorthand notation for `["fileExport", "fileRoot", "nestedSelectors"]`.
+- `fileExport` refers to exported selectors in the file.
+- `fileRoot` refers to non-exported selectors in the root of the file.
+- `nestedSelectors` refers to selectors nested within functions and classes.
 
 ```jsonc
 {
