@@ -239,12 +239,7 @@ export const fileCompositionConfig = createFileComposition({
           format: "{fileName}",
         },
         {
-          selector: "arrowFunction",
-          scope: "nestedSelectors",
-          format: "{camelCase}",
-        },
-        {
-          selector: "variable",
+          selector: ["arrowFunction", "variable"],
           scope: "nestedSelectors",
           format: "{camelCase}",
         },
