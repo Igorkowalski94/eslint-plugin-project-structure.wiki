@@ -553,9 +553,13 @@ Available options: `fileExport`, `fileRoot`, `nestedSelectors`, `file`.
 
 ### `positionIndex?: number` <a id="position-index"></a>
 
-You can define the order in which your selectors should appear in a given file.
+You can define the order in which your selectors should appear in the root of the given file.
 
-Applies only to selectors located in the root of the given file.
+The `positionIndex` dynamically adjusts to the number of selectors in the file.
+
+- If you provide a positive `positionIndex`, you determine the order from the beginning of the file.
+- If you provide a negative `positionIndex`, you determine the order from the end of the file.
+- All selectors that do not have a `positionIndex` will be moved below those with a positive `positionIndex` or above those with a negative `positionIndex`.
 
 > [!WARNING]  
 > Use on selectors that will appear only once in a given file.
@@ -581,6 +585,17 @@ Applies only to selectors located in the root of the given file.
       "scope": "fileExport",
       "positionIndex": 2,
       "format": "{FileName}"
+    },
+     {
+      "selector": "variable",
+      "scope": "fileRoot",
+      "format": "{camelCase}"
+    }
+    {
+      "selector": "variable",
+      "scope": "fileExport",
+      "positionIndex": -1,
+      "format": "SpecialLastVariable"
     }
   ]
 }
