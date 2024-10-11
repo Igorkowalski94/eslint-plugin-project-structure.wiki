@@ -551,13 +551,13 @@ Available options: `fileExport`, `fileRoot`, `nestedSelectors`, `file`.
 }
 ```
 
-### `positionIndex?: number` <a id="position-index"></a>
+### `positionIndex?: number | { index: number; sorting?: "none" | "az"; }` <a id="position-index"></a>
 
 You can define the order in which your selectors should appear in the root of the given file.
 
 The `positionIndex` dynamically adjusts to the number of selectors in the file.
 
-All `positionIndex` selectors with non-unique names will be sorted alphabetically, taking numbers and uppercase letters into account.
+All `positionIndex` selectors with non-unique names will be sorted alphabetically, taking numbers and uppercase letters into account. It is possible to disable the default sorting by setting `positionIndex.sorting = "none"` if your selectors are not hoisted.
 
 - If you provide a positive `positionIndex`, you determine the order from the beginning of the file.
 - If you provide a negative `positionIndex`, you determine the order from the end of the file.
@@ -588,6 +588,7 @@ All `positionIndex` selectors with non-unique names will be sorted alphabeticall
     {
       "selector": "variable",
       "scope": "fileRoot",
+      "positionIndex": { "index": 3, "sorting": "none" },
       "format": "{camelCase}"
     }
     {
