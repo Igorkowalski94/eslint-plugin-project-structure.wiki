@@ -557,12 +557,11 @@ You can define the order in which your selectors should appear in the root of th
 
 The `positionIndex` dynamically adjusts to the number of selectors in the file.
 
+All `positionIndex` selectors with non-unique names will be sorted alphabetically, taking numbers and uppercase letters into account.
+
 - If you provide a positive `positionIndex`, you determine the order from the beginning of the file.
 - If you provide a negative `positionIndex`, you determine the order from the end of the file.
 - All selectors that do not have a `positionIndex` will be moved below those with a positive `positionIndex` or above those with a negative `positionIndex`.
-
-> [!WARNING]  
-> Use on selectors that will appear only once in a given file.
 
 ```jsonc
 {
@@ -586,7 +585,7 @@ The `positionIndex` dynamically adjusts to the number of selectors in the file.
       "positionIndex": 2,
       "format": "{FileName}"
     },
-     {
+    {
       "selector": "variable",
       "scope": "fileRoot",
       "format": "{camelCase}"
