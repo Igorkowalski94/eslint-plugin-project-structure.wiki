@@ -144,7 +144,7 @@ Create a `fileComposition.mjs` in the root of your project.
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
 
 > [!NOTE]  
->  `fileComposition.json` and `fileComposition.yaml` are also supported. See an example in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
+>  `fileComposition.json`, `fileComposition.jsonc` and `fileComposition.yaml` are also supported. See an example in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
 
 #### Example:
 

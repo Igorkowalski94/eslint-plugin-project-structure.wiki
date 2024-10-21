@@ -180,7 +180,7 @@ Create a `folderStructure.mjs` in the root of your project and add `projectStruc
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
 
 > [!NOTE]  
->  `folderStructure.json` and `folderStructure.yaml` are also supported. See an example in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
+>  `folderStructure.json`, `folderStructure.jsonc` and `folderStructure.yaml` are also supported. See an example in the 🎮[playground](https://github.com/Igorkowalski94/eslint-plugin-project-structure-playground#root) for eslint-plugin-project-structure rules.
 
 #### Simple example for the structure below:
 
