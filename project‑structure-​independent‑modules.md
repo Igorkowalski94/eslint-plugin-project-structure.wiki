@@ -222,7 +222,7 @@ export const independentModulesConfig = createIndependentModules({
     // Ignore all non-nested files in the `src` folder.
     {
       name: "Unknown files",
-      pattern: [["src/**", "!src/*"]],
+      pattern: [["**/*", "!src/*"]],
       allowImportsFrom: [],
       allowExternalImports: false,
       errorMessage:
@@ -321,7 +321,7 @@ export const independentModulesConfig = createIndependentModules({
     // Ignore all non-nested files in the `src` folder.
     {
       name: "Unknown files",
-      pattern: [["src/**", "!src/*"]],
+      pattern: [["**/*", "!src/*"]],
       allowImportsFrom: [],
       allowExternalImports: false,
       errorMessage:
@@ -347,10 +347,10 @@ After creation, each module will not be able to import anything except external 
   "modules": [
     {
       "name": "Module 1",
-      "pattern": "*",
+      "pattern": "**/*",
       "allowImportsFrom": []
     },
-    // Module 2 with "features/**" will not be taken into account because Module 1 with "*" meets the condition.
+    // Module 2 with "features/**" will not be taken into account because Module 1 with "**/*" meets the condition.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -363,7 +363,7 @@ After creation, each module will not be able to import anything except external 
 ```jsonc
 {
   "modules": [
-    // Module 2 with "features/**" will be taken into account because Module 1 with "*" is below Module 2.
+    // Module 2 with "features/**" will be taken into account because Module 1 with "**/*" is below Module 2.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -371,7 +371,7 @@ After creation, each module will not be able to import anything except external 
     },
     {
       "name": "Module 1",
-      "pattern": "*",
+      "pattern": "**/*",
       "allowImportsFrom": []
     }
   ]
@@ -383,10 +383,10 @@ After creation, each module will not be able to import anything except external 
   "modules": [
     {
       "name": "Module 1",
-      "pattern": [["*", "!features/**"]],
+      "pattern": [["**/*", "!features/**"]],
       "allowImportsFrom": []
     },
-    // Module 2 with "features/**" will be taken into account because Module 1 with [["*", "!features/**"]] ignores "features/**" pattern.
+    // Module 2 with "features/**" will be taken into account because Module 1 with [["**/*", "!features/**"]] ignores "features/**" pattern.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -548,7 +548,7 @@ The library will automatically inform you about all usage errors such as: Infini
   "modules": [
     {
       "name": "Some Module",
-      "pattern": "*",
+      "pattern": "**/*",
       "allowImportsFrom": ["{pattern1}/*.ts", "{pattern9}"]
       //                  ["pattern1_a/*.ts", "pattern9_a", "pattern3_a", "pattern3_b", ["pattern3_c", "pattern3_d"]]
     }
