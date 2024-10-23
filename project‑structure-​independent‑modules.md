@@ -182,7 +182,7 @@ export const independentModulesConfig = createIndependentModules({
       name: "Shared folder",
       pattern: "src/shared/**",
       errorMessage:
-        "🔥 The `shared` folder cannot import items from the features folder. 🔥",
+        "🔥 The `shared` folder cannot import items from the `features` folder. 🔥",
       allowImportsFrom: ["src/shared/**"],
     },
 
@@ -268,7 +268,7 @@ export const independentModulesConfig = createIndependentModules({
       name: "Shared folder",
       pattern: "src/shared/**",
       errorMessage:
-        "🔥 The `shared` folder cannot import items from the features folder. 🔥",
+        "🔥 The `shared` folder cannot import items from the `features` folder. 🔥",
       allowImportsFrom: ["src/shared/**"],
     },
 
