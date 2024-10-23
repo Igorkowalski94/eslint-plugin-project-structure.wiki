@@ -153,6 +153,7 @@ Create a `independentModules.mjs` in the root of your project.
 ├── ...
 ├── 📄 independentModules.mjs
 └── 📂 src
+    ├── 📂 shared
     └── 📂 features
         ├── ...
         ├── 📂 Feature1                    Feature1 family.
@@ -177,6 +178,14 @@ import { createIndependentModules } from "eslint-plugin-project-structure";
 
 export const independentModulesConfig = createIndependentModules({
   modules: [
+    {
+      name: "Shared folder",
+      pattern: "src/shared/**",
+      errorMessage:
+        "🔥 The `shared` folder cannot import items from the features folder. 🔥",
+      allowImportsFrom: ["src/shared/**"],
+    },
+
     {
       name: "Features",
       pattern: "src/features/**",
@@ -204,7 +213,20 @@ export const independentModulesConfig = createIndependentModules({
         // "features/Feature1/feature1.types.ts"             ({family} === "features/Feature1")
         // "features/Feature1/feature1.api.ts"               ({family} === "features/Feature1")
         // "features/Feature1/components/SimpleComponent.tsx" ({family} === "features/Feature1")
+
+        "src/shared/**",
       ],
+    },
+
+    // All files not specified in the rules are not allowed to import anything.
+    // Ignore all non-nested files in the `src` folder.
+    {
+      name: "Unknown files",
+      pattern: [["src/**", "!src/*"]],
+      allowImportsFrom: [],
+      allowExternalImports: false,
+      errorMessage:
+        "🔥 This file is not specified as an independent module in `independentModules.mjs`. 🔥",
     },
   ],
 });
@@ -217,6 +239,7 @@ export const independentModulesConfig = createIndependentModules({
 ├── ...
 ├── 📄 independentModules.mjs
 └── 📂 src
+    ├── 📂 shared
     └── 📂 features
         ├── ...
         ├── 📂 Feature1              Feature1 family. Same structure as Feature2.
@@ -242,8 +265,18 @@ import { createIndependentModules } from "eslint-plugin-project-structure";
 export const independentModulesConfig = createIndependentModules({
   modules: [
     {
+      name: "Shared folder",
+      pattern: "src/shared/**",
+      errorMessage:
+        "🔥 The `shared` folder cannot import items from the features folder. 🔥",
+      allowImportsFrom: ["src/shared/**"],
+    },
+
+    {
       name: "Features",
       pattern: "src/features/**",
+      errorMessage:
+        "🔥 A feature may only import items from... Importing items from another feature is prohibited. 🔥",
       allowImportsFrom: [
         // /*  = wildcard.
         // /*/  = wildcard for current directory.
@@ -279,7 +312,20 @@ export const independentModulesConfig = createIndependentModules({
         // Let's assume we are in the "features/Feature2/Feature2.tsx"
         // In this case we will be able to import:
         // "features/Feature2/components/SimpleComponent.tsx  ({family} === "features/Feature2")
+
+        "src/shared/**",
       ],
+    },
+
+    // All files not specified in the rules are not allowed to import anything.
+    // Ignore all non-nested files in the `src` folder.
+    {
+      name: "Unknown files",
+      pattern: [["src/**", "!src/*"]],
+      allowImportsFrom: [],
+      allowExternalImports: false,
+      errorMessage:
+        "🔥 This file is not specified as an independent module in `independentModules.mjs`. 🔥",
     },
   ],
 });
