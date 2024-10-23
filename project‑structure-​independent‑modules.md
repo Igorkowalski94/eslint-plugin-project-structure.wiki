@@ -423,12 +423,12 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
     { "pattern": "features/**" }, // If your `baseUrl` is `src`.
 
     //  All files from the `components` folder or all files from the `globalComponents` folder .
-    { "pattern": ["components/**", "globalComponents/**"] },
+    { "pattern": ["src/components/**", "src/globalComponents/**"] },
     //  All files from the `globalHelpers` folder or all files from the `helpers` folder  except the `index.ts` and `.js` files.
     {
       "pattern": [
-        "globalHelpers/**",
-        ["helpers/**", "!(**/index.ts)", "!(**/*.js)"]
+        "src/globalHelpers/**",
+        ["src/helpers/**", "!(**/index.ts)", "!(**/*.js)"]
       ]
     }
   ]
