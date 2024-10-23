@@ -440,6 +440,8 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 
 The place where you specify what can be imported into your module.
 
+The outer array checks if any pattern meets the requirements. The inner array checks if all patterns meet the requirements.
+
 If at least **one** pattern in `allowImportsFrom` meets the condition, the import is considered allowed.
 
 You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
