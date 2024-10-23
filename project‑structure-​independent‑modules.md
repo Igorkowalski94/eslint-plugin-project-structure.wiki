@@ -222,7 +222,7 @@ export const independentModulesConfig = createIndependentModules({
     // Ignore all non-nested files in the `src` folder.
     {
       name: "Unknown files",
-      pattern: [["**/*", "!src/*"]],
+      pattern: [["**", "!src/*"]],
       allowImportsFrom: [],
       allowExternalImports: false,
       errorMessage:
@@ -305,13 +305,13 @@ export const independentModulesConfig = createIndependentModules({
         ],
         // Let's assume we are in the "features/Feature2/Feature2.tsx"
         // In this case we will be able to import:
-        // "features/Feature2/components/ComplexComponent/ComplexComponent.tsx  ({family} === "features/Feature2")
+        // "features/Feature2/components/ComplexComponent/ComplexComponent.tsx"  ({family} === "features/Feature2")
         // But we won't be able to import ComplexComponent private files.
 
         ["{family}/*/*", "!{family}/*/*.(types|api|types).ts"],
         // Let's assume we are in the "features/Feature2/Feature2.tsx"
         // In this case we will be able to import:
-        // "features/Feature2/components/SimpleComponent.tsx  ({family} === "features/Feature2")
+        // "features/Feature2/components/SimpleComponent.tsx"  ({family} === "features/Feature2")
 
         "src/shared/**",
       ],
@@ -321,7 +321,7 @@ export const independentModulesConfig = createIndependentModules({
     // Ignore all non-nested files in the `src` folder.
     {
       name: "Unknown files",
-      pattern: [["**/*", "!src/*"]],
+      pattern: [["**", "!src/*"]],
       allowImportsFrom: [],
       allowExternalImports: false,
       errorMessage:
@@ -347,10 +347,10 @@ After creation, each module will not be able to import anything except external 
   "modules": [
     {
       "name": "Module 1",
-      "pattern": "**/*",
+      "pattern": "**",
       "allowImportsFrom": []
     },
-    // Module 2 with "features/**" will not be taken into account because Module 1 with "**/*" meets the condition.
+    // Module 2 with `features/**` will not be taken into account because Module 1 with `**` meets the condition.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -363,7 +363,7 @@ After creation, each module will not be able to import anything except external 
 ```jsonc
 {
   "modules": [
-    // Module 2 with "features/**" will be taken into account because Module 1 with "**/*" is below Module 2.
+    // Module 2 with `features/**` will be taken into account because Module 1 with `**` is below Module 2.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -371,7 +371,7 @@ After creation, each module will not be able to import anything except external 
     },
     {
       "name": "Module 1",
-      "pattern": "**/*",
+      "pattern": "**",
       "allowImportsFrom": []
     }
   ]
@@ -383,10 +383,10 @@ After creation, each module will not be able to import anything except external 
   "modules": [
     {
       "name": "Module 1",
-      "pattern": [["**/*", "!features/**"]],
+      "pattern": [["**", "!features/**"]],
       "allowImportsFrom": []
     },
-    // Module 2 with "features/**" will be taken into account because Module 1 with [["**/*", "!features/**"]] ignores "features/**" pattern.
+    // Module 2 with `features/**` will be taken into account because Module 1 with [["**", "!features/**"]] ignores `features/**` pattern.
     {
       "name": "Module 2",
       "pattern": "features/**",
@@ -454,31 +454,31 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
   "modules": [
     {
       "allowImportsFrom": [
-        // All files from the first directory of the helpers folder.
+        // All files from the first directory of the `helpers` folder.
         "src/helpers/*", // If your `baseUrl` is `.` (default).
         "helpers/*", // If your `baseUrl` is `src`.
 
         ,
-        // All files from the types folder. All directories/nestings.
+        // All files from the `types` folder. All directories/nestings.
         "src/types/**",
 
-        // All nested files in hooks folder except *.types.ts
+        // All nested files in `hooks` folder except *.types.ts
         ["src/hooks/**", "!src/hooks/**/*.types.ts"],
 
-        // All nested files in the components folder except files in the helpers folders.
+        // All nested files in the `components` folder except files in the helpers folders.
         ["src/components/**", "!src/components/**/helpers/**"],
 
-        // All nested .js files in the helpers folder except index.js
+        // All nested .js files in the `helpers` folder except index.js
         ["src/helpers/**/*.js", "!src/helpers/**/index.js"]
       ]
     },
     {
       "allowImportsFrom": [
-        // All nested .js files in the helpers folder
+        // All nested `.js` files in the `helpers` folder
         "src/helpers/**/*.js",
 
-        // It will not be taken into account because "helpers/**/*.js" met the condition.
-        // Not index.js files in the helpers folder.
+        // It will not be taken into account because `helpers/**/*.js` met the condition.
+        // Not `index.js` files in the `helpers` folder.
         "!src/helpers/**/index.js"
       ]
     }
@@ -497,7 +497,7 @@ The default value is `true`.
   "modules": [
     {
       "allowExternalImports": false,
-      //You can specify exceptions via allowImportsFrom.
+      //You can specify exceptions via `allowImportsFrom`.
       "allowImportsFrom": ["react"]
     }
   ]
@@ -548,7 +548,7 @@ The library will automatically inform you about all usage errors such as: Infini
   "modules": [
     {
       "name": "Some Module",
-      "pattern": "**/*",
+      "pattern": "**",
       "allowImportsFrom": ["{pattern1}/*.ts", "{pattern9}"]
       //                  ["pattern1_a/*.ts", "pattern9_a", "pattern3_a", "pattern3_b", ["pattern3_c", "pattern3_d"]]
     }
