@@ -459,7 +459,6 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
         "src/helpers/*", // If your `baseUrl` is `.` (default).
         "helpers/*", // If your `baseUrl` is `src`.
 
-        ,
         // All files from the `types` folder. All directories/nestings.
         "src/types/**",
 
