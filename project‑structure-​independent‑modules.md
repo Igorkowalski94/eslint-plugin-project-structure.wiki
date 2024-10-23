@@ -180,6 +180,8 @@ export const independentModulesConfig = createIndependentModules({
     {
       name: "Features",
       pattern: "src/features/**",
+      errorMessage:
+        "🔥 A feature may only import items from ... Importing items from another feature is prohibited. 🔥",
       allowImportsFrom: [
         // /*  = wildcard.
         // /*/  = wildcard for current directory.
