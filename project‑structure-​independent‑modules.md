@@ -179,13 +179,13 @@ export const independentModulesConfig = createIndependentModules({
   modules: [
     {
       name: "Features",
-      pattern: "features/**",
+      pattern: "src/features/**",
       allowImportsFrom: [
         // /*  = wildcard.
         // /*/  = wildcard for current directory.
         // /**/ = wildcard for nested directories.
 
-        "features/*/*.tsx",
+        "src/features/*/*.tsx",
         // Let's assume we are in the "features/Feature1/Feature1.tsx".
         // In this case we will be able to import:
         // "features/Feature2/Feature2.tsx"
@@ -241,13 +241,13 @@ export const independentModulesConfig = createIndependentModules({
   modules: [
     {
       name: "Features",
-      pattern: "features/**",
+      pattern: "src/features/**",
       allowImportsFrom: [
         // /*  = wildcard.
         // /*/  = wildcard for current directory.
         // /**/ = wildcard for nested directories.
 
-        "features/*/*.tsx",
+        "src/features/*/*.tsx",
         // Let's assume we are in the "features/Feature2/Feature2.tsx"
         // In this case we will be able to import:
         // "feature/Feature1/Feature1.tsx"
@@ -364,11 +364,16 @@ The outer array checks if any pattern meets the requirements. The inner array ch
 
 You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
+> [!WARNING]
+> Provide the import pattern without the path alias. If you have `baseUrl` set in your `tsconfig.json` or another tool, do not include it in the pattern.
+
 ```jsonc
 {
   "modules": [
     //  All files from the `features` folder.
-    { "pattern": "features/**" },
+    { "pattern": "features/**" }, // If your baseUrl is `.` (default).
+    { "pattern": "src/features/**" }, // If your baseUrl is `src`.
+
     //  All files from the `components` folder or all files from the `globalComponents` folder .
     { "pattern": ["components/**", "globalComponents/**"] },
     //  All files from the `globalHelpers` folder or all files from the `helpers` folder  except the `index.ts` and `.js` files.
@@ -393,35 +398,40 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 > [!WARNING]
 > The order of patterns matters! They are checked from top to bottom.
 
+> [!WARNING]
+> Provide the import pattern without the path alias. If you have `baseUrl` set in your `tsconfig.json` or another tool, do not include it in the pattern.
+
 ```jsonc
 {
   "modules": [
     {
       "allowImportsFrom": [
         // All files from the first directory of the helpers folder.
-        "helpers/*",
+        "src/helpers/*", // If your baseUrl is `.` (default).
+        "helpers/*", // If your baseUrl is `src`.
 
+        ,
         // All files from the types folder. All directories/nestings.
-        "types/**",
+        "src/types/**",
 
         // All nested files in hooks folder except *.types.ts
-        ["hooks/**", "!hooks/**/*.types.ts"],
+        ["src/hooks/**", "!src/hooks/**/*.types.ts"],
 
         // All nested files in the components folder except files in the helpers folders.
-        ["components/**", "!components/**/helpers/**"],
+        ["src/components/**", "!src/components/**/helpers/**"],
 
         // All nested .js files in the helpers folder except index.js
-        ["helpers/**/*.js", "!helpers/**/index.js"]
+        ["src/helpers/**/*.js", "!src/helpers/**/index.js"]
       ]
     },
     {
       "allowImportsFrom": [
         // All nested .js files in the helpers folder
-        "helpers/**/*.js",
+        "src/helpers/**/*.js",
 
         // It will not be taken into account because "helpers/**/*.js" met the condition.
         // Not index.js files in the helpers folder.
-        "!helpers/**/index.js"
+        "!src/helpers/**/index.js"
       ]
     }
   ]
@@ -508,6 +518,8 @@ This will make your rule work **recursively**/apply to all nestings.
 You can change the number of parts required, `{family_1}` at least one, `{family_3}` at least three common part etc.
 
 ```
+baseUrl         = "src"
+
 Example 1
 Current file    = "features/Feature1/Feature1.tsx"
 Import          = "features/Feature1/Feature1.types.ts"
@@ -549,6 +561,8 @@ By default, `{dirname}` will refer to the nearest directory of the given file yo
 You can determine the directory lvl by the following notation `{dirname_2}`, `{dirname_3}` and so on.
 
 ```
+baseUrl         = "src"
+
 Example 1
 Current file    = "features/Feature1/Feature1.tsx"
 {dirname}       = "features/Feature1"
