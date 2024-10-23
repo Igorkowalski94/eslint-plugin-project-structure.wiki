@@ -419,8 +419,8 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 {
   "modules": [
     //  All files from the `features` folder.
-    { "pattern": "features/**" }, // If your baseUrl is `.` (default).
-    { "pattern": "src/features/**" }, // If your baseUrl is `src`.
+    { "pattern": "src/features/**" }, // If your `baseUrl` is `.` (default).
+    { "pattern": "features/**" }, // If your `baseUrl` is `src`.
 
     //  All files from the `components` folder or all files from the `globalComponents` folder .
     { "pattern": ["components/**", "globalComponents/**"] },
@@ -455,8 +455,8 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
     {
       "allowImportsFrom": [
         // All files from the first directory of the helpers folder.
-        "src/helpers/*", // If your baseUrl is `.` (default).
-        "helpers/*", // If your baseUrl is `src`.
+        "src/helpers/*", // If your `baseUrl` is `.` (default).
+        "helpers/*", // If your `baseUrl` is `src`.
 
         ,
         // All files from the types folder. All directories/nestings.
