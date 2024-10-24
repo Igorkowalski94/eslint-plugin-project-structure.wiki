@@ -283,7 +283,7 @@ This way, you can ignore specific folders/files:
 {
   "filesRules": [
     {
-      "filePattern": "*",
+      "filePattern": "**",
       "rules": [
         {
           "selector": "variable",
@@ -292,7 +292,7 @@ This way, you can ignore specific folders/files:
       ]
     },
     {
-      // File rule with "**/*.consts.ts" will not be taken into account because file rule with "*" meets the condition.
+      // File rule with "**/*.consts.ts" will not be taken into account because file rule with "**" meets the condition.
       "filePattern": "**/*.consts.ts",
       "rules": [
         {
@@ -309,7 +309,7 @@ This way, you can ignore specific folders/files:
 {
   "filesRules": [
     {
-      // File rule with "**/*.consts.ts" will be taken into account because file rule with "*" is below file rule with "**/*.consts.ts".
+      // File rule with "**/*.consts.ts" will be taken into account because file rule with "**" is below file rule with "**/*.consts.ts".
       "filePattern": "**/*.consts.ts",
       "rules": [
         {
@@ -319,7 +319,7 @@ This way, you can ignore specific folders/files:
       ]
     },
     {
-      "filePattern": "*",
+      "filePattern": "**",
       "rules": [
         {
           "selector": "variable",
@@ -335,7 +335,7 @@ This way, you can ignore specific folders/files:
 {
   "filesRules": [
     {
-      "filePattern": [["*", "!(**/*.consts.ts)"]],
+      "filePattern": [["**", "!(**/*.consts.ts)"]],
       "rules": [
         {
           "selector": "variable",
@@ -344,7 +344,7 @@ This way, you can ignore specific folders/files:
       ]
     },
     {
-      // File rule with "**/*.consts.ts" will be taken into account because file rule with [["*", "!(**/*.consts.ts)"]] ignores "**/*.consts.ts" pattern.
+      // File rule with "**/*.consts.ts" will be taken into account because file rule with [["**", "!(**/*.consts.ts)"]] ignores "**/*.consts.ts" pattern.
       "filePattern": "**/*.consts.ts",
       "rules": [
         {
@@ -404,14 +404,14 @@ The default value is `false`.
 
 ```jsonc
 {
-  "filePattern": "*",
+  "filePattern": "**",
   "allowOnlySpecifiedSelectors": true
 }
 ```
 
 ```jsonc
 {
-  "filePattern": "*",
+  "filePattern": "**",
   "allowOnlySpecifiedSelectors": {
     "fileExport": true, // Default value, you do not need to specify it.
     "fileRoot": true, // Default value, you do not need to specify it.
@@ -424,7 +424,7 @@ You can define global errors or precise ones for a given [scope](#scope).
 
 ```jsonc
 {
-  "filePattern": "*",
+  "filePattern": "**",
   "allowOnlySpecifiedSelectors": {
     "errors": {
       "function": "We prefer using arrow functions ..."
@@ -448,7 +448,7 @@ The place where you add the rules that selectors for a given file must follow.
 
 ```jsonc
 {
-  "filePattern": "*",
+  "filePattern": "**",
   "rules": []
 }
 ```
