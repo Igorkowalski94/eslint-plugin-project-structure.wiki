@@ -179,7 +179,7 @@ export default tseslint.config(
 Create a `folderStructure.mjs` in the root of your project and add `projectStructure.cache.json` to your `.gitignore` file.
 
 > [!WARNING]  
-> If you’re using ESLint cache, remember to ensure that ESLint has the latest cached version after making configuration changes.
+> If you're using ESLint cache, make sure after configuration changes that ESLint uses the latest version of `folderStructure.mjs`.
 
 > [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
