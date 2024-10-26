@@ -141,6 +141,9 @@ export default tseslint.config(
 Create a `independentModules.mjs` in the root of your project.
 
 > [!WARNING]  
+> If you’re using ESLint cache, remember to ensure that ESLint has the latest cached version after making configuration changes.
+
+> [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
 
 > [!NOTE]  
