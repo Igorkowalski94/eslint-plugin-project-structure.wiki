@@ -278,7 +278,7 @@ import { createFolderStructure } from "eslint-plugin-project-structure";
 
 export const folderStructureConfig = createFolderStructure({
   projectRoot: "packages/package-name",
-  structureRoot: "packages/package-name/src",
+  structureRoot: "src",
   structure: [
     // src/hooks/useComplexGlobalHook/...
     // src/hooks/...
@@ -917,20 +917,6 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 { "ignorePatterns": ["src/legacy/**", ["src/components/**", "!(**/*.tsx)"]] }
 ```
 
-### `structureRoot?: string` <a id="structure-root"></a>
-
-Useful when you want to change the location from which the [structure](#structure) should be checked.
-
-The default value is `.`.
-
-```jsonc
-{ "structureRoot": "src" }
-```
-
-```jsonc
-{ "structureRoot": "packages/package-name" }
-```
-
 ### `projectRoot?: string` <a id="project-root"></a>
 
 Useful when you want to change the location for generating the `projectStructure.cache.json` file.
@@ -943,6 +929,23 @@ The default value is `.`.
 
 ```jsonc
 { "projectRoot": "packages/package-name" }
+```
+
+### `structureRoot?: string` <a id="structure-root"></a>
+
+Useful when you want to change the location from which the [structure](#structure) should be checked.
+
+`structureRoot` extends [projectRoot](#project-root)
+
+The default value is `.`.
+
+```jsonc
+{ "structureRoot": "packages/package-name/src" }
+```
+
+```jsonc
+{ "projectRoot": "packages/package-name" }
+{ "structureRoot": "src" }
 ```
 
 ### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; root?: string; countFromSystemRoot?: boolean; }` <a id="long-paths-info"></a>
