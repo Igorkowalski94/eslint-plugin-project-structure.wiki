@@ -141,9 +141,6 @@ export default tseslint.config(
 Create a `fileComposition.mjs` in the root of your project.
 
 > [!WARNING]  
-> If you're using ESLint cache, make sure after configuration changes that ESLint uses the latest version of `fileComposition.mjs`.
-
-> [!WARNING]  
 > Remember to include `// @ts-check`, otherwise type checking won't be enabled.
 
 > [!NOTE]  
