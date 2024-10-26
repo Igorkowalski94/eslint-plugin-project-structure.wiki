@@ -79,6 +79,8 @@ Leave a ⭐ and share the link with your friends.<br>
     - [Built-in regex parameters](#built-in-regex-parameters)
     - [Regex parameters mix example](#regex-parameters-mix-example)
   - [ignorePatterns](#ignore-patterns)
+  - [structureRoot](#structure-root)
+  - [projectRoot](#project-root)
   - [longPathsInfo](#long-paths-info)
 
 ## 💾 Installation <a id="installation"></a>
