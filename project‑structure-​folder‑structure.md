@@ -225,46 +225,48 @@ export const folderStructureConfig = createFolderStructure({
 
 ```
 .
-├── ...
-├── 📄 folderStructure.mjs
-├── 📄 eslint.config.mjs
-└── 📂 src
-    ├── 📂 hooks
-    │   ├── ...
-    │   ├── 📄 useSimpleGlobalHook.test.ts
-    │   ├── 📄 useSimpleGlobalHook.ts
-    │   └── 📂 useComplexGlobalHook
-    │       ├── 📁 hooks (recursion)
-    │       ├── 📄 useComplexGlobalHook.api.ts
-    │       ├── 📄 useComplexGlobalHook.types.ts
-    │       ├── 📄 useComplexGlobalHook.test.ts
-    │       └── 📄 useComplexGlobalHook.ts
-    └── 📂 components
+└── 📂 packages
+    └── 📂 package-name
         ├── ...
-        └── 📂 ParentComponent
-            ├── 📄 parentComponent.api.ts
-            ├── 📄 parentComponent.types.ts
-            ├── 📄 ParentComponent.test.tsx
-            ├── 📄 ParentComponent.tsx
-            ├── 📂 components
+        ├── 📄 folderStructure.mjs
+        ├── 📄 eslint.config.mjs
+        └── 📂 src
+            ├── 📂 hooks
             │   ├── ...
-            │   └── 📂 ChildComponent
-            │       ├── 📁 components (recursion)
+            │   ├── 📄 useSimpleGlobalHook.test.ts
+            │   ├── 📄 useSimpleGlobalHook.ts
+            │   └── 📂 useComplexGlobalHook
             │       ├── 📁 hooks (recursion)
-            │       ├── 📄 childComponent.types.ts
-            │       ├── 📄 childComponent.api.ts
-            │       ├── 📄 ChildComponent.test.tsx
-            │       └── 📄 ChildComponent.tsx
-            └── 📂 hooks
+            │       ├── 📄 useComplexGlobalHook.api.ts
+            │       ├── 📄 useComplexGlobalHook.types.ts
+            │       ├── 📄 useComplexGlobalHook.test.ts
+            │       └── 📄 useComplexGlobalHook.ts
+            └── 📂 components
                 ├── ...
-                ├── 📄 useSimpleParentComponentHook.test.ts
-                ├── 📄 useSimpleParentComponentHook.ts
-                └── 📂 useComplexParentComponentHook
-                    ├── 📁 hooks (recursion)
-                    ├── 📄 useComplexParentComponentHook.api.ts
-                    ├── 📄 useComplexParentComponentHook.types.ts
-                    ├── 📄 useComplexParentComponentHook.test.ts
-                    └── 📄 useComplexParentComponentHook.ts
+                └── 📂 ParentComponent
+                    ├── 📄 parentComponent.api.ts
+                    ├── 📄 parentComponent.types.ts
+                    ├── 📄 ParentComponent.test.tsx
+                    ├── 📄 ParentComponent.tsx
+                    ├── 📂 components
+                    │   ├── ...
+                    │   └── 📂 ChildComponent
+                    │       ├── 📁 components (recursion)
+                    │       ├── 📁 hooks (recursion)
+                    │       ├── 📄 childComponent.types.ts
+                    │       ├── 📄 childComponent.api.ts
+                    │       ├── 📄 ChildComponent.test.tsx
+                    │       └── 📄 ChildComponent.tsx
+                    └── 📂 hooks
+                        ├── ...
+                        ├── 📄 useSimpleParentComponentHook.test.ts
+                        ├── 📄 useSimpleParentComponentHook.ts
+                        └── 📂 useComplexParentComponentHook
+                            ├── 📁 hooks (recursion)
+                            ├── 📄 useComplexParentComponentHook.api.ts
+                            ├── 📄 useComplexParentComponentHook.types.ts
+                            ├── 📄 useComplexParentComponentHook.test.ts
+                            └── 📄 useComplexParentComponentHook.ts
 ```
 
 ```mjs
@@ -273,22 +275,15 @@ export const folderStructureConfig = createFolderStructure({
 import { createFolderStructure } from "eslint-plugin-project-structure";
 
 export const folderStructureConfig = createFolderStructure({
+  projectRoot: "packages/package-name",
+  structureRoot: "packages/package-name/src",
   structure: [
-    // Allow any files in the root of your project, like package.json, eslint.config.mjs, etc.
-    // You can add rules for them separately.
-    // You can also add exceptions like this: "(?!folderStructure)*".
-    { name: "*" },
-    {
-      name: "src",
-      children: [
-        // src/hooks/useComplexGlobalHook/...
-        // src/hooks/...
-        { ruleId: "hooks_folder" },
+    // src/hooks/useComplexGlobalHook/...
+    // src/hooks/...
+    { ruleId: "hooks_folder" },
 
-        // src/components/ParentComponent/...
-        { ruleId: "components_folder" },
-      ],
-    },
+    // src/components/ParentComponent/...
+    { ruleId: "components_folder" },
   ],
   rules: {
     hooks_folder: {
@@ -918,6 +913,34 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 ```jsonc
 // Ignore all files from the `src/legacy` folder or all files from the `src/components` folder  except `.tsx` files.
 { "ignorePatterns": ["src/legacy/**", ["src/components/**", "!(**/*.tsx)"]] }
+```
+
+### `structureRoot?: string` <a id="structure-root"></a>
+
+Useful when you want to change the location from which the [structure](#structure) should be checked.
+
+The default value is `.`.
+
+```jsonc
+{ "structureRoot": "src" }
+```
+
+```jsonc
+{ "structureRoot": "packages/package-name" }
+```
+
+### `projectRoot?: string` <a id="project-root"></a>
+
+Useful when you want to change the location for generating the `projectStructure.cache.json` file.
+
+The default value is `.`.
+
+```jsonc
+{ "projectRoot": "src" }
+```
+
+```jsonc
+{ "projectRoot": "packages/package-name" }
 ```
 
 ### `longPathsInfo: false | { maxLength?: number; mode: "warn" | "error"; root?: string; countFromSystemRoot?: boolean; }` <a id="long-paths-info"></a>
