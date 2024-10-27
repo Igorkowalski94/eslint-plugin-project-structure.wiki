@@ -291,7 +291,7 @@ export const folderStructureConfig = createFolderStructure({
     hooks_folder: {
       name: "hooks",
       // Allow a maximum of two levels of nesting for the "hooks" folder.
-      // hooks/useComplexHook1/hooks/useComplexHook2/useComplexHook2.ts
+      // hooks/useComplexHook/hooks/useComplexHook2/useComplexHook2.ts
       folderRecursionLimit: 2,
       children: [
         // hooks/useComplexHook/...
