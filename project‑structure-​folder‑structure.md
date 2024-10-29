@@ -249,7 +249,7 @@ export const folderStructureConfig = createFolderStructure({
         },
 
         // src/allowOnlyFolders/FOLDER_NAME/file-name.js
-        // src/allowOnlyFolders/FOLDER_NAME/fileName.types.ts
+        // src/allowOnlyFolders/FOLDER_NAME/folderName.types.ts
         {
           name: "allowOnlyFolders",
           children: [
