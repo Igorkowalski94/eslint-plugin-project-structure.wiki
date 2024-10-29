@@ -191,11 +191,26 @@ Create a `folderStructure.mjs` in the root of your project and add `projectStruc
 ├── ...
 ├── 📄 folderStructure.mjs
 ├── 📄 eslint.config.mjs
+├── 📂 ...
 └── 📂 src
     ├── 📄 index.tsx
-    └── 📂 components
+    ├── 📂 allowAnyFoldersAndFiles
+    │   └── ...
+    ├── 📂 allowFoldersAndFiles
+    │   ├── ...
+    │   ├── 📄 useHookName.ts
+    │   └── 📂 folderName
+    │       ├── ...
+    │       └── 📄 file_name.json
+    ├── 📂 allowOnlyFolders
+    │   ├── ...
+    │   └── 📂 FOLDER_NAME
+    │        ├── ...
+    │        ├── 📄 fileName.types.ts
+    │        └── 📄 file-name.js
+    └── 📂 allowOnlyFiles
         ├── ...
-        └── 📄 ComponentName.tsx
+        └── 📄 FileName.tsx
 ```
 
 ```mjs
@@ -209,14 +224,46 @@ export const folderStructureConfig = createFolderStructure({
     // You can add rules for them separately.
     // You can also add exceptions like this: "(?!folderStructure)*".
     { name: "*" },
+
+    // Allow any folders in the root of your project.
+    { name: "*", children: [] },
+
+    // The `src` folder should follow this structure.
     {
       name: "src",
       children: [
         // src/index.tsx
         { name: "index.tsx" },
 
-        // src/components/ComponentName.tsx
-        { name: "components", children: [{ name: "{PascalCase}.tsx" }] },
+        { name: "allowAnyFoldersAndFiles", children: [] },
+
+        // src/allowFoldersAndFiles/useSomeHook.ts
+        // src/allowFoldersAndFiles/folderName/hello_world.json
+        {
+          name: "allowFoldersAndFiles",
+          children: [
+            { name: "use{PascalCase}.(ts|tsx)" },
+            { name: "{camelCase}", children: [{ name: "{snake_case}.json" }] },
+          ],
+        },
+
+        // src/allowOnlyFolders/FOLDER_NAME/file-name.js
+        // src/allowOnlyFolders/FOLDER_NAME/fileName.types.ts
+        {
+          name: "allowOnlyFolders",
+          children: [
+            {
+              name: "{SNAKE_CASE}",
+              children: [
+                { name: "{kebab-case}.js" },
+                { name: "{strictCamelCase}.types.ts" },
+              ],
+            },
+          ],
+        },
+
+        // src/allowOnlyFiles/FileName.tsx
+        { name: "allowOnlyFiles", children: [{ name: "{PascalCase}.tsx" }] },
       ],
     },
   ],
