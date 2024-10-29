@@ -235,6 +235,7 @@ export const folderStructureConfig = createFolderStructure({
         // src/index.tsx
         { name: "index.tsx" },
 
+        // src/allowAnyFoldersAndFiles/...
         { name: "allowAnyFoldersAndFiles", children: [] },
 
         // src/allowFoldersAndFiles/useSomeHook.ts
