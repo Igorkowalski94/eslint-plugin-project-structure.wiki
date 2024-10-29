@@ -416,8 +416,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 {
   "modules": [
     //  All files from the `features` folder.
-    { "pattern": "src/features/**" }, // If your `baseUrl` is `.` (default).
-    { "pattern": "features/**" }, // If your `baseUrl` is `src`.
+    { "pattern": "src/features/**" },
 
     //  All files from the `components` folder or all files from the `globalComponents` folder .
     { "pattern": ["src/components/**", "src/globalComponents/**"] },
