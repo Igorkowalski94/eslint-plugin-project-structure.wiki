@@ -412,9 +412,6 @@ The outer array checks if any pattern meets the requirements. The inner array ch
 
 You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
-> [!WARNING]
-> Provide the import pattern without the path alias. If you have `baseUrl` set in your `tsconfig.json` or another tool, do not include it in the pattern.
-
 ```jsonc
 {
   "modules": [
