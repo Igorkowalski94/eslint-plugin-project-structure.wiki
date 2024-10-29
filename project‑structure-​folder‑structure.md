@@ -206,7 +206,7 @@ Create a `folderStructure.mjs` in the root of your project and add `projectStruc
     │   ├── ...
     │   └── 📂 FOLDER_NAME
     │        ├── ...
-    │        ├── 📄 fileName.types.ts
+    │        ├── 📄 folderName.types.ts
     │        └── 📄 file-name.js
     └── 📂 allowOnlyFiles
         ├── ...
@@ -257,7 +257,7 @@ export const folderStructureConfig = createFolderStructure({
               name: "{SNAKE_CASE}",
               children: [
                 { name: "{kebab-case}.js" },
-                { name: "{strictCamelCase}.types.ts" },
+                { name: "{folderName}.types.ts" },
               ],
             },
           ],
