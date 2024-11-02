@@ -350,10 +350,10 @@ After creation, each module will not be able to import anything except external 
       "pattern": "**",
       "allowImportsFrom": []
     },
-    // Module 2 with `features/**` will not be taken into account because Module 1 with `**` meets the condition.
+    // Module 2 with `src/features/**` will not be taken into account because Module 1 with `**` meets the condition.
     {
       "name": "Module 2",
-      "pattern": "features/**",
+      "pattern": "src/features/**",
       "allowImportsFrom": []
     }
   ]
@@ -363,10 +363,10 @@ After creation, each module will not be able to import anything except external 
 ```jsonc
 {
   "modules": [
-    // Module 2 with `features/**` will be taken into account because Module 1 with `**` is below Module 2.
+    // Module 2 with `src/features/**` will be taken into account because Module 1 with `**` is below Module 2.
     {
       "name": "Module 2",
-      "pattern": "features/**",
+      "pattern": "src/features/**",
       "allowImportsFrom": []
     },
     {
@@ -383,13 +383,13 @@ After creation, each module will not be able to import anything except external 
   "modules": [
     {
       "name": "Module 1",
-      "pattern": [["**", "!features/**"]],
+      "pattern": [["**", "!src/features/**"]],
       "allowImportsFrom": []
     },
-    // Module 2 with `features/**` will be taken into account because Module 1 with [["**", "!features/**"]] ignores `features/**` pattern.
+    // Module 2 with `src/features/**` will be taken into account because Module 1 with [["**", "!src/features/**"]] ignores `features/**` pattern.
     {
       "name": "Module 2",
-      "pattern": "features/**",
+      "pattern": "src/features/**",
       "allowImportsFrom": []
     }
   ]
@@ -417,6 +417,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
   "modules": [
     //  All files from the `features` folder.
     { "pattern": "src/features/**" }, // If your `baseUrl` is `.` (default).
+    { "pattern": "packages/package-name/src/features/**" }, // If your `baseUrl` is `.` (default) and you use monorepo.
     { "pattern": "features/**" }, // If your `baseUrl` is `src`.
 
     //  All files from the `components` folder or all files from the `globalComponents` folder .
@@ -456,6 +457,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
       "allowImportsFrom": [
         // All files from the first directory of the `helpers` folder.
         "src/helpers/*", // If your `baseUrl` is `.` (default).
+        "packages/package-name/src/helpers/*", // If your `baseUrl` is `.` (default) and you use monorepo.
         "helpers/*", // If your `baseUrl` is `src`.
 
         // All files from the `types` folder. All directories/nestings.

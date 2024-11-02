@@ -367,8 +367,9 @@ The outer array checks if any pattern meets the requirements. The inner array ch
 You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
 
 ```jsonc
-{ "filePattern": "packages/package-name/src/hello.ts" } // If your `projectRoot` is `.` (default).
-{ "filePattern": "src/hello.ts" } // If your `projectRoot` is `packages/package-name`.
+{ "filePattern": "src/hello.ts" } // If your `projectRoot` is `.` (default).
+{ "filePattern": "packages/package-name/src/hello.ts" } // If your `projectRoot` is `.` (default) and you use monorepo.
+{ "filePattern": "src/hello.ts" } // If your `projectRoot` is `packages/package-name` and you use monorepo.
 ```
 
 ```jsonc
