@@ -81,6 +81,7 @@ Leave a ⭐ and share the link with your friends.<br>
   - [regexParameters](#regex-parameters)
     - [Built-in regex parameters](#built-in-regex-parameters)
     - [Regex parameters mix example](#regex-parameters-mix-example)
+  - [projectRoot](#project-root)
 
 ## 💾 Installation <a id="installation"></a>
 
@@ -364,6 +365,11 @@ Here you define which files should meet the rules.
 The outer array checks if any pattern meets the requirements. The inner array checks if all patterns meet the requirements.
 
 You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme-ov-file#matching-features) functionalities.
+
+```jsonc
+{ "filePattern": "packages/package-name/src/hello.ts" } // If your `projectRoot` is `.` (default).
+{ "filePattern": "src/hello.ts" } // If your `projectRoot` is `packages/package-name`.
+```
 
 ```jsonc
 // Name rules for all `.ts`,
@@ -786,6 +792,20 @@ Here are some examples of how easy it is to combine [regex parameters](#regex-pa
 // someFileName_hello_world_test
 // someFileName_hello_world_api
 { "format": "{fileName}_{snake_case}(_(test|api))?" }
+```
+
+### `projectRoot?: string` <a id="project-root"></a>
+
+Useful when working with a monorepo.
+
+The default value is `.`.
+
+```jsonc
+{ "projectRoot": "src" }
+```
+
+```jsonc
+{ "projectRoot": "packages/package-name" }
 ```
 
 <h2><picture><img src="https://raw.githubusercontent.com/Igorkowalski94/eslint-plugin-project-structure/main/images/Party%20Popper.png" alt="Party Popper" width="35" height="35" /></picture> Sponsors</h2>
