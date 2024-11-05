@@ -955,8 +955,8 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 
 ```jsonc
 // Ignore all files from the `src/legacy` folder.
-{ "ignorePatterns": "src/legacy/**" } // if structureRoot is `.` (default)
-{ "ignorePatterns": "legacy/**" } // if structureRoot is `src`
+{ "ignorePatterns": "src/legacy/**" } // if `structureRoot` is `.` (default)
+{ "ignorePatterns": "legacy/**" } // if `structureRoot` is `src`
 
 ```
 
