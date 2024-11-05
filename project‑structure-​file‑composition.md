@@ -797,7 +797,7 @@ Here are some examples of how easy it is to combine [regex parameters](#regex-pa
 
 ### `projectRoot?: string` <a id="project-root"></a>
 
-Useful when working with a monorepo.
+Useful when working with a monorepo. You don’t need to specify `projectRoot` in [filePattern](#file-pattern) then.
 
 The default value is `.`.
 
