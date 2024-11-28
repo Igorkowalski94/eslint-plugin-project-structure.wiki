@@ -499,7 +499,11 @@ The default value is `true`.
     {
       "allowExternalImports": false,
       //You can specify exceptions via `allowImportsFrom`.
-      "allowImportsFrom": ["react/**", "lodash/**", "lodash.*"]
+      "allowImportsFrom": [
+        "react/**", // import x from "react"
+        "lodash/**", // import x from "lodash", import x from "lodash/omit"
+        "lodash.*" // import x from "lodash.omit"
+      ]
     }
   ]
 }
