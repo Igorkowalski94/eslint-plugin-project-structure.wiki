@@ -501,8 +501,8 @@ The default value is `true`.
       //You can specify exceptions via `allowImportsFrom`.
       "allowImportsFrom": [
         "react/**", // import x from "react"
-        "lodash/**", // import x from "lodash", import x from "lodash/omit"
-        "lodash.*" // import x from "lodash.omit"
+        "lodash/**", // import x from "lodash", import x from "lodash/omit", import x from "lodash/set"
+        "lodash.*/**" // import x from "lodash.omit", import x from "lodash.set"
       ]
     }
   ]
