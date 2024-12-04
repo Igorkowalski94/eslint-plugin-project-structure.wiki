@@ -149,14 +149,12 @@ export default tseslint.config(
    *  we want `projectStructureParser` to be used exclusively by the `project-structure/folder-structure` rule.
    */
   {
-    extends: [...tseslint.configs.recommended],
+    extends: [configs.recommended, tseslint.configs.recommended],
     files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
     plugins: {
       "project-structure": projectStructurePlugin,
     },
-    rules: {
-      ...eslint.configs.recommended.rules,
-    },
+    rules: {},
   }
 );
 ```
