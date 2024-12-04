@@ -144,7 +144,7 @@ export default tseslint.config(
 
   /**
    *  Here you will add your normal rules, which use the default parser.
-   *  `tseslint.configs.recommended` and `eslint.configs.recommended.rules` are written in such a way that their rules are not added globally.
+   *  `tseslint.configs.recommended` and `eslint.configs.recommended` are written in such a way that their rules are not added globally.
    *  Some recommended rules require the default parser and will not work with additional extensions. Therefore,
    *  we want `projectStructureParser` to be used exclusively by the `project-structure/folder-structure` rule.
    */
