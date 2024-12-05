@@ -272,7 +272,10 @@ This way, you can ignore specific folders/files:
           "format": "{SNAKE_CASE}"
         }
       ]
-    }
+    },
+
+    // If your folder name uses micromatch special characters () [] {} ! , + ?
+    { "filePattern": "src/app/hello/\\(components\\)/**" }
   ]
 }
 ```

@@ -955,6 +955,11 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 { "ignorePatterns": ["src/legacy/**", ["src/components/**", "!(**/*.tsx)"]] }
 ```
 
+```jsonc
+// If your folder name uses micromatch special characters () [] {} ! , + ?
+{ "ignorePatterns": ["\\.yarn/**", "src/app/hello/\\(components\\)/**"] }
+```
+
 ### `projectRoot?: string` <a id="project-root"></a>
 
 Useful when working with a monorepo or when you want to change the location for generating the `projectStructure.cache.json` file.

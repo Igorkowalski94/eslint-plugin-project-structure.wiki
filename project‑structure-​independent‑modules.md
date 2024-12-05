@@ -431,7 +431,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
       ]
     },
 
-    // If your folder name uses micromatch special characters [] {} ! , + . * ?
+    // If your folder name uses micromatch special characters () [] {} ! , + ?
     {
       "pattern": [
         "src/app/hello/\\(components\\)/**",
@@ -480,7 +480,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
         // All nested .js files in the `helpers` folder except index.js
         ["src/helpers/**/*.js", "!src/helpers/**/index.js"],
 
-        // If your folder name uses micromatch special characters [] {} ! , + . * ?
+        // If your folder name uses micromatch special characters () [] {} ! , + ?
         {
           "pattern": [
             "src/app/hello/\\(components\\)/**",
