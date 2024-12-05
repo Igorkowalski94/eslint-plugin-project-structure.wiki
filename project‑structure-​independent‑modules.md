@@ -429,6 +429,14 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
         "src/globalHelpers/**",
         ["src/helpers/**", "!(**/index.ts)", "!(**/*.js)"]
       ]
+    },
+
+    // If your folder name uses micromatch special characters [] {} ! , + . * ?
+    {
+      "pattern": [
+        "src/app/hello/\\(components\\)/**",
+        "src/app/hello/\\[\\[\\.\\.\\.slug\\]\\]/**"
+      ]
     }
   ]
 }
@@ -470,7 +478,15 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
         ["src/components/**", "!src/components/**/helpers/**"],
 
         // All nested .js files in the `helpers` folder except index.js
-        ["src/helpers/**/*.js", "!src/helpers/**/index.js"]
+        ["src/helpers/**/*.js", "!src/helpers/**/index.js"],
+
+        // If your folder name uses micromatch special characters [] {} ! , + . * ?
+        {
+          "pattern": [
+            "src/app/hello/\\(components\\)/**",
+            "src/app/hello/\\[\\[\\.\\.\\.slug\\]\\]/**"
+          ]
+        }
       ]
     },
     {
