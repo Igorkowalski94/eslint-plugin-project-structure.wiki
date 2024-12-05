@@ -956,7 +956,7 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 ```
 
 ```jsonc
-// If your folder name uses micromatch special characters () [] {} ! , + ?
+// If your folder name uses micromatch special characters () [] {} ! , + ? etc.
 { "ignorePatterns": ["\\.yarn/**", "src/app/hello/\\(components\\)/**"] }
 ```
 

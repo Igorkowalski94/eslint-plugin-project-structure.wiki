@@ -272,10 +272,7 @@ This way, you can ignore specific folders/files:
           "format": "{SNAKE_CASE}"
         }
       ]
-    },
-
-    // If your folder name uses micromatch special characters () [] {} ! , + ?
-    { "filePattern": "src/app/hello/\\(components\\)/**" }
+    }
   ]
 }
 ```
@@ -388,6 +385,11 @@ You can use all [micromatch](https://github.com/micromatch/micromatch?tab=readme
 ```jsonc
 // Name rules for all `.js` files or all `.ts` files except `index.ts`
 { "filePattern": ["**/*.js", ["**/*.ts", "!(**/index.ts)"]] }
+```
+
+```jsonc
+// If your folder name uses micromatch special characters () [] {} ! , + ? etc.
+{ "filePattern": "src/app/hello/\\(components\\)/**" }
 ```
 
 ### `rootSelectorsLimits: {selector: SelectorType | SelectorType[]; limit: number;}[]` <a id="root-selectors-limits"></a>
