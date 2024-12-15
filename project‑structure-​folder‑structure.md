@@ -129,6 +129,10 @@ export default tseslint.config(
     plugins: {
       "project-structure": projectStructurePlugin,
     },
+    settings: {
+      // If you want to change the location of generating the projectStructure.cache.json file.
+      // "project-structure/cache-location": "./src/cats",
+    },
     rules: {
       // If you have many rules in a separate file.
       "project-structure/folder-structure": ["error", folderStructureConfig],
