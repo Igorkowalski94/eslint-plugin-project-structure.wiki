@@ -200,7 +200,7 @@ export const independentModulesConfig = createIndependentModules({
         // Let's assume we are in the "features/Feature1/Feature1.tsx".
         // In this case we will be able to import:
         // "features/Feature2/Feature2.tsx"
-        // But we won't be able to import Feature1 private files and folders.
+        // But we won't be able to import Feature2 private files and folders.
 
         // {family} reference finds the common part between the import and the current file.
         // By default, at least two common path parts are required, baseUrl is not taken into account.
@@ -701,7 +701,7 @@ If the extension you are using is not on the list, you can extend it.
 
 ### `debugMode?: boolean` <a id="debug-mode"></a>
 
-Debug mode showing the current [`allowImportsFrom`](#allow-imports-from), [`{family}`](#family), and [`{dirname}`](#dirname) for a given import.
+Debug mode showing the current file path, import path, [`allowImportsFrom`](#allow-imports-from), [`{family}`](#family), and [`{dirname}`](#dirname) for a given import.
 
 The default value is `false`.
 
