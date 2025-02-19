@@ -655,10 +655,10 @@ The path to your `tsconfig.json`.
 
 If your `tsconfig` is located in the root of your project, the plugin will automatically detect it.
 
-If your `tsconfig` is located elsewhere, you can specify its location here.
+If your `tsconfig` is located elsewhere or if `baseUrl` and `paths` are in a different file than `tsconfig.json`, you can specify its location here.
 
 ```jsonc
-{ "tsconfigPath": "./tsconfig.json" }
+{ "tsconfigPath": "./tsconfig.extend.json" }
 ```
 
 ### `pathAliases?: { baseUrl: string; paths: Record<string, string[]>; }` <a id="path-aliases"></a>
