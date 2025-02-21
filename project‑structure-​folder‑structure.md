@@ -155,9 +155,6 @@ export default tseslint.config(
   {
     extends: [eslint.configs.recommended, tseslint.configs.recommended],
     files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
-    plugins: {
-      "project-structure": projectStructurePlugin,
-    },
     rules: {},
   }
 );
