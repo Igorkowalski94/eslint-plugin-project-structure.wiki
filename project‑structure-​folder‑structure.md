@@ -414,10 +414,13 @@ When used without [children](#children) this will be the name of `file`.<br>
 
 ```jsonc
 { "name": "fileName.*" }
+{ "name": "\\$fileName.ts" }
+
 ```
 
 ```jsonc
 { "name": "folderName", "children": [] }
+{ "name": "\\(folderName\\)", "children": [] }
 ```
 
 ### `children?: Rule[]` <a id="children"></a>
