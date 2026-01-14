@@ -848,7 +848,7 @@ The file/folder inherits the name of the `folder` it is in and changes it to `SN
 
 `{camelCase}`<br>
 Add `camelCase` validation to your regex.<br>
-The added regex is `([a-z]+[A-Z0-9]*[A-Z0-9]*)*`.
+The added regex is `([a-z][a-zA-Z0-9]*)`.
 
 Examples: `component`, `componentName`, `componentName1`, `componentXYZName`, `cOMPONENTNAME`.
 
@@ -858,7 +858,7 @@ Examples: `component`, `componentName`, `componentName1`, `componentXYZName`, `c
 
 `{PascalCase}`<br>
 Add `PascalCase` validation to your regex.<br>
-The added regex is `([A-Z]+[a-z0-9]*[A-Z0-9]*)*`.
+The added regex is `([A-Z][a-zA-Z0-9]*)`.
 
 Examples: `Component`, `ComponentName`, `ComponentName1`, `ComponentXYZName`, `COMPONENTNAME`.
 
