@@ -133,7 +133,7 @@ export default tseslint.config(
         },
       ],
     },
-  }
+  },
 );
 ```
 
@@ -269,11 +269,11 @@ This way, you can ignore specific folders/files:
       "rules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}"
-        }
-      ]
-    }
-  ]
+          "format": "{SNAKE_CASE}",
+        },
+      ],
+    },
+  ],
 }
 ```
 
@@ -288,9 +288,9 @@ This way, you can ignore specific folders/files:
       "rules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}"
-        }
-      ]
+          "format": "{SNAKE_CASE}",
+        },
+      ],
     },
     {
       // File rule with "**/*.consts.ts" will not be taken into account because file rule with "**" meets the condition.
@@ -298,11 +298,11 @@ This way, you can ignore specific folders/files:
       "rules": [
         {
           "selector": "variable",
-          "format": "{snake_case}"
-        }
-      ]
-    }
-  ]
+          "format": "{snake_case}",
+        },
+      ],
+    },
+  ],
 }
 ```
 
@@ -315,20 +315,20 @@ This way, you can ignore specific folders/files:
       "rules": [
         {
           "selector": "variable",
-          "format": "{snake_case}"
-        }
-      ]
+          "format": "{snake_case}",
+        },
+      ],
     },
     {
       "filePattern": "**",
       "rules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}"
-        }
-      ]
-    }
-  ]
+          "format": "{SNAKE_CASE}",
+        },
+      ],
+    },
+  ],
 }
 ```
 
@@ -340,9 +340,9 @@ This way, you can ignore specific folders/files:
       "rules": [
         {
           "selector": "variable",
-          "format": "{SNAKE_CASE}"
-        }
-      ]
+          "format": "{SNAKE_CASE}",
+        },
+      ],
     },
     {
       // File rule with "**/*.consts.ts" will be taken into account because file rule with [["**", "!(**/*.consts.ts)"]] ignores "**/*.consts.ts" pattern.
@@ -350,11 +350,11 @@ This way, you can ignore specific folders/files:
       "rules": [
         {
           "selector": "variable",
-          "format": "{snake_case}"
-        }
-      ]
-    }
-  ]
+          "format": "{snake_case}",
+        },
+      ],
+    },
+  ],
 }
 ```
 
@@ -403,8 +403,8 @@ The ability to set a specific limit on the occurrence of certain selectors in th
     // The number of all arrowFunctions in the root of the file cannot exceed 1.
     { "selector": "arrowFunction", "limit": 1 },
     // The number of all types and interfaces in the root of the file cannot exceed 2.
-    { "selector": ["interface", "type"], "limit": 2 }
-  ]
+    { "selector": ["interface", "type"], "limit": 2 },
+  ],
 }
 ```
 
@@ -417,7 +417,7 @@ The default value is `false`.
 ```jsonc
 {
   "filePattern": "**",
-  "allowOnlySpecifiedSelectors": true
+  "allowOnlySpecifiedSelectors": true,
 }
 ```
 
@@ -427,8 +427,8 @@ The default value is `false`.
   "allowOnlySpecifiedSelectors": {
     "fileExport": true, // Default value, you do not need to specify it.
     "fileRoot": true, // Default value, you do not need to specify it.
-    "nestedSelectors": false
-  }
+    "nestedSelectors": false,
+  },
 }
 ```
 
@@ -439,18 +439,18 @@ You can define global errors or precise ones for a given [scope](#scope).
   "filePattern": "**",
   "allowOnlySpecifiedSelectors": {
     "errors": {
-      "function": "We prefer using arrow functions ..."
+      "function": "We prefer using arrow functions ...",
     },
     "fileExport": {
-      "arrowFunction": "Exporting arrowFunctions is prohibited ..."
+      "arrowFunction": "Exporting arrowFunctions is prohibited ...",
     },
     "fileRoot": {
-      "arrowFunction": "arrowFunctions in the root of the file are prohibited ..."
+      "arrowFunction": "arrowFunctions in the root of the file are prohibited ...",
     },
     "nestedSelectors": {
-      "arrowFunction": "Nested arrowFunctions are prohibited ..."
-    }
-  }
+      "arrowFunction": "Nested arrowFunctions are prohibited ...",
+    },
+  },
 }
 ```
 
@@ -461,7 +461,7 @@ The place where you add the rules that selectors for a given file must follow.
 ```jsonc
 {
   "filePattern": "**",
-  "rules": []
+  "rules": [],
 }
 ```
 
@@ -487,8 +487,8 @@ Available selectors:
   "rules": [
     { "selector": ["function", "arrowFunction"] },
     { "selector": "variable" },
-    { "selector": "variableExpression" }
-  ]
+    { "selector": "variableExpression" },
+  ],
 }
 ```
 
@@ -511,25 +511,25 @@ The following improvements are automatically added to the regular expression:
     // variableExpression with name `styled` should follow {PascalCase}.
     {
       "selector": { "type": "variableExpression", "limitTo": "styled" },
-      "format": "{PascalCase}"
+      "format": "{PascalCase}",
     },
     // variableExpression with name `css` should follow {camelCase}.
     {
       "selector": {
         "type": "variableExpression",
-        "limitTo": ["css"]
+        "limitTo": ["css"],
       },
-      "format": "{camelCase}"
+      "format": "{camelCase}",
     },
     // All variableExpressions except `styled` and `css` should follow {snake_case}.
     {
       "selector": {
         "type": "variableExpression",
-        "limitTo": "(?!^(styled|css)$)*"
+        "limitTo": "(?!^(styled|css)$)*",
       },
-      "format": "{snake_case}"
-    }
-  ]
+      "format": "{snake_case}",
+    },
+  ],
 }
 ```
 
@@ -557,10 +557,10 @@ Available options: `fileExport`, `fileRoot`, `nestedSelectors`, `file`.
     { "selector": "arrowFunction", "scope": ["fileExport", "fileRoot"] },
     {
       "selector": "variable",
-      "scope": "file" // Default value, you do not need to specify it.
+      "scope": "file", // Default value, you do not need to specify it.
     },
-    { "selector": "interface", "scope": "fileRoot" }
-  ]
+    { "selector": "interface", "scope": "fileRoot" },
+  ],
 }
 ```
 
@@ -628,9 +628,9 @@ Useful if you use prefixes in your filenames and don't want them to be part of t
     {
       "selector": "arrowFunction",
       "filenamePartsToRemove": ".react", // ComponentName.react.tsx => ComponentName.tsx
-      "format": "{FileName}" // const ComponentName = () => {}
-    }
-  ]
+      "format": "{FileName}", // const ComponentName = () => {}
+    },
+  ],
 }
 ```
 
@@ -656,14 +656,14 @@ The following improvements are automatically added to the regular expression:
     {
       "selector": "arrowFunction",
       // Arrow functions in `.tsx` files should meet {camelCase} or {PascalCase}.
-      "format": ["{camelCase}", "{PascalCase}"]
+      "format": ["{camelCase}", "{PascalCase}"],
     },
     {
       "selector": "variable",
       // Variables in `.tsx` files should meet `use*` for example `useValue`, `useSomeName`.
-      "format": "use*"
-    }
-  ]
+      "format": "use*",
+    },
+  ],
 }
 ```
 
@@ -681,8 +681,8 @@ You can freely mix regex parameters together see [example](#regex-parameters-mix
     "yourRegexParameter": "(Regex logic)",
     "camelCase": "(Regex logic)", // Override built-in camelCase.
     "fileName": "(Regex logic)", // Overwriting will be ignored.
-    "FileName": "(Regex logic)" // Overwriting will be ignored.
-  }
+    "FileName": "(Regex logic)", // Overwriting will be ignored.
+  },
 }
 ```
 
@@ -724,7 +724,7 @@ Take the name of the file you are currently in and change it to `SNAKE_CASE`.
 
 `{camelCase}`<br>
 Add `camelCase` validation to your regex.<br>
-The added regex is `([a-z][a-zA-Z0-9]*)`.
+The added regex is `[a-z][a-zA-Z0-9]*`.
 
 Examples: `component`, `componentName`, `componentName1`, `componentXYZName`, `cOMPONENTNAME`.
 
@@ -734,7 +734,7 @@ Examples: `component`, `componentName`, `componentName1`, `componentXYZName`, `c
 
 `{PascalCase}`<br>
 Add `PascalCase` validation to your regex.<br>
-The added regex is `([A-Z][a-zA-Z0-9]*)`.
+The added regex is `[A-Z][a-zA-Z0-9]*`.
 
 Examples: `Component`, `ComponentName`, `ComponentName1`, `ComponentXYZName`, `COMPONENTNAME`.
 
@@ -744,7 +744,7 @@ Examples: `Component`, `ComponentName`, `ComponentName1`, `ComponentXYZName`, `C
 
 `{strictCamelCase}`<br>
 Add `strictCamelCase` validation to your regex.<br>
-The added regex is `[a-z][a-z0-9]*(([A-Z][a-z0-9]+)*[A-Z]?|([a-z0-9]+[A-Z])*|[A-Z])`.
+The added regex is `[a-z][a-z0-9]*(?:[A-Z][a-z0-9]+)*[A-Z]?`.
 
 Examples: `component`, `componentName`, `componentName1`.
 
@@ -754,7 +754,7 @@ Examples: `component`, `componentName`, `componentName1`.
 
 `{StrictPascalCase}`<br>
 Add `StrictPascalCase` validation to your regex.<br>
-The added regex is `[A-Z](([a-z0-9]+[A-Z]?)*)`.
+The added regex is `[A-Z](?:[a-z0-9]+(?:[A-Z][a-z0-9]+)*[A-Z]?)?`.
 
 Examples: `Component`, `ComponentName`, `ComponentName1`.
 
@@ -764,7 +764,7 @@ Examples: `Component`, `ComponentName`, `ComponentName1`.
 
 `{snake_case}`<br>
 Add `snake_case` validation to your regex.<br>
-The added regex is `((([a-z]|\d)+_)*([a-z]|\d)+)`.
+The added regex is `[a-z0-9]+(?:_[a-z0-9]+)*`.
 
 Examples: `component`, `component_name`, `component_name_1`.
 
@@ -774,7 +774,7 @@ Examples: `component`, `component_name`, `component_name_1`.
 
 `{SNAKE_CASE}`<br>
 Add `SNAKE_CASE` validation to your regex.<br>
-The added regex is `((([A-Z]|\d)+_)*([A-Z]|\d)+)`.
+The added regex is `[A-Z0-9]+(?:_[A-Z0-9]+)*`.
 
 Examples: `COMPONENT`, `COMPONENT_NAME`, `COMPONENT_NAME_1`.
 
