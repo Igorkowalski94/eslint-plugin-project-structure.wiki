@@ -501,7 +501,7 @@ You can restrict `variableExpression` to specific names.
 The following improvements are automatically added to the regular expression:
 
 - Regular expression is automatically wrapped in `^$`.
-- All `*` characters will be converted to `(([^/]*)+)` (wildcard).
+- All `*` characters will be converted to `([^/]*)` (wildcard).
   If you want original behavior, use the following notation `**`.
 
 ```jsonc
