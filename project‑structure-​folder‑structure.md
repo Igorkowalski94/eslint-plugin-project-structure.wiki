@@ -156,7 +156,7 @@ export default tseslint.config(
     extends: [eslint.configs.recommended, tseslint.configs.recommended],
     files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
     rules: {},
-  }
+  },
 );
 ```
 
@@ -403,7 +403,7 @@ The following improvements are automatically added to the regex:
 - The name is wrapped in `^$`.
 - All `.` characters (any character except newline) will be converted to `\\.` (dot as a character).
   If you want original behavior, use the following notation `..`.
-- All `*` characters will be converted to `(([^/]*)+)` (wildcard).
+- All `*` characters will be converted to `([^/]*)` (wildcard).
   If you want original behavior, use the following notation `**`.
 
 When used with [children](#children) this will be the name of `folder`.<br>
@@ -443,8 +443,8 @@ All duplicate name rules will be ignored:
     { "name": "folder1", "children": [{ "name": "hi.js" }] }, // IGNORED
 
     { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
-    { "name": "{camelCase}", "children": [{ "name": "hi.js" }] } // IGNORED
-  ]
+    { "name": "{camelCase}", "children": [{ "name": "hi.js" }] }, // IGNORED
+  ],
 }
 ```
 
@@ -460,8 +460,8 @@ From:
 
     { "name": "*", "children": [{ "name": "hi.js" }] },
     { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
-    { "name": "folderName", "children": [{ "name": "HELLO.js" }] }
-  ]
+    { "name": "folderName", "children": [{ "name": "HELLO.js" }] },
+  ],
 }
 ```
 
@@ -475,8 +475,8 @@ To:
 
     { "name": "folderName", "children": [{ "name": "HELLO.js" }] },
     { "name": "{camelCase}", "children": [{ "name": "hello.ts" }] },
-    { "name": "*", "children": [{ "name": "hi.js" }] }
-  ]
+    { "name": "*", "children": [{ "name": "hi.js" }] },
+  ],
 }
 ```
 
@@ -507,7 +507,7 @@ In `enforceExistence`, the following references are available:
         "children": [
           {
             "name": "stories",
-            "children": [{ "name": "{camelCase}.stories.tsx" }]
+            "children": [{ "name": "{camelCase}.stories.tsx" }],
           },
           { "name": "{PascalCase}.test.tsx" },
           {
@@ -516,13 +516,13 @@ In `enforceExistence`, the following references are available:
             "enforceExistence": [
               "{NodeName}.test.tsx", // ./src/ComponentName.test.tsx must exist.
               "stories/{nodeName}.stories.tsx", // ./src/stories/componentName.stories.tsx must exist.
-              "../cats.ts" // ./cats.ts must exist.
-            ]
-          }
-        ]
-      }
-    ]
-  }
+              "../cats.ts", // ./cats.ts must exist.
+            ],
+          },
+        ],
+      },
+    ],
+  },
 }
 ```
 
@@ -567,25 +567,28 @@ This is useful if you want to get rid of a lot of repetition in your structure, 
       "children": [
         {
           "name": "folder1",
-          "children": [{ "name": "{PascalCase}", "ruleId": "shared_children" }]
+          "children": [{ "name": "{PascalCase}", "ruleId": "shared_children" }],
         },
         {
           "name": "folder2",
           "children": [
             {
               "name": "(subFolder1|subFolder2)",
-              "ruleId": "shared_children"
-            }
-          ]
-        }
-      ]
-    }
+              "ruleId": "shared_children",
+            },
+          ],
+        },
+      ],
+    },
   ],
   "rules": {
     "shared_children": {
-      "children": [{ "name": "{PascalCase}.tsx" }, { "name": "{camelCase}.ts" }]
-    }
-  }
+      "children": [
+        { "name": "{PascalCase}.tsx" },
+        { "name": "{camelCase}.ts" },
+      ],
+    },
+  },
 }
 ```
 
@@ -600,8 +603,8 @@ The key in the object will correspond to [ruleId](#ruleid), which you can then u
 ```jsonc
 {
   "rules": {
-    "yourReusableRule": { "name": "ComponentName", "children": [] }
-  }
+    "yourReusableRule": { "name": "ComponentName", "children": [] },
+  },
 }
 ```
 
@@ -648,9 +651,9 @@ In this case, the folder recursion will look like this:
   "rules": {
     "folderRule": {
       "name": "{camelCase}",
-      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }]
-    }
-  }
+      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }],
+    },
+  },
 }
 ```
 
@@ -684,9 +687,9 @@ The `folderRecursionLimit` is only available for reusable [rules](#rules).
     "folderRule": {
       "name": "{camelCase}",
       "folderRecursionLimit": 4,
-      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }]
-    }
-  }
+      "children": [{ "name": "{PascalCase}.*" }, { "ruleId": "folderRule" }],
+    },
+  },
 }
 ```
 
@@ -726,10 +729,10 @@ There is also an option to change the rule at the final level:
         // This rule will only be considered when the final nesting of the 'folderRule' rule occurs.
         // This is possible due to the built-in 'children' behavior, which ignores rules with the same 'name'.
         // As the last nesting removes the 'folderRule', our rule will be taken into account.
-        { "name": "{camelCase}", "children": [{ "name": "HELLO.ts" }] }
-      ]
-    }
-  }
+        { "name": "{camelCase}", "children": [{ "name": "HELLO.ts" }] },
+      ],
+    },
+  },
 }
 ```
 
@@ -760,8 +763,8 @@ The structure of your project and its rules.
     // Allow any files in the root of your project, like package.json, eslint.config.mjs, etc.
     // You can add rules for them separately.
     // You can also add exceptions like this: "(?!folderStructure)*".
-    { "name": "*" }
-  ]
+    { "name": "*" },
+  ],
 }
 ```
 
@@ -778,9 +781,9 @@ or
       // Allow any files in the root of your project, like package.json, eslint.config.mjs, etc.
       // You can add rules for them separately.
       // You can also add exceptions like this: "(?!folderStructure)*".
-      { "name": "*" }
-    ]
-  }
+      { "name": "*" },
+    ],
+  },
 }
 ```
 
@@ -798,8 +801,8 @@ You can freely mix regex parameters together see [example](#regex-parameters-mix
     "yourRegexParameter": "(Regex logic)",
     "camelCase": "(Regex logic)", // Override built-in camelCase.
     "folderName": "(Regex logic)", // Overwriting will be ignored.
-    "FolderName": "(Regex logic)" // Overwriting will be ignored.
-  }
+    "FolderName": "(Regex logic)", // Overwriting will be ignored.
+  },
 }
 ```
 
@@ -848,7 +851,7 @@ The file/folder inherits the name of the `folder` it is in and changes it to `SN
 
 `{camelCase}`<br>
 Add `camelCase` validation to your regex.<br>
-The added regex is `([a-z][a-zA-Z0-9]*)`.
+The added regex is `[a-z][a-zA-Z0-9]*`.
 
 Examples: `component`, `componentName`, `componentName1`, `componentXYZName`, `cOMPONENTNAME`.
 
@@ -858,7 +861,7 @@ Examples: `component`, `componentName`, `componentName1`, `componentXYZName`, `c
 
 `{PascalCase}`<br>
 Add `PascalCase` validation to your regex.<br>
-The added regex is `([A-Z][a-zA-Z0-9]*)`.
+The added regex is `[A-Z][a-zA-Z0-9]*`.
 
 Examples: `Component`, `ComponentName`, `ComponentName1`, `ComponentXYZName`, `COMPONENTNAME`.
 
@@ -868,7 +871,7 @@ Examples: `Component`, `ComponentName`, `ComponentName1`, `ComponentXYZName`, `C
 
 `{strictCamelCase}`<br>
 Add `strictCamelCase` validation to your regex.<br>
-The added regex is `[a-z][a-z0-9]*(([A-Z][a-z0-9]+)*[A-Z]?|([a-z0-9]+[A-Z])*|[A-Z])`.
+The added regex is `[a-z][a-z0-9]*(?:[A-Z][a-z0-9]+)*[A-Z]?`.
 
 Examples: `component`, `componentName`, `componentName1`.
 
@@ -878,7 +881,7 @@ Examples: `component`, `componentName`, `componentName1`.
 
 `{StrictPascalCase}`<br>
 Add `StrictPascalCase` validation to your regex.<br>
-The added regex is `[A-Z](([a-z0-9]+[A-Z]?)*)`.
+The added regex is `[A-Z](?:[a-z0-9]+(?:[A-Z][a-z0-9]+)*[A-Z]?)?`.
 
 Examples: `Component`, `ComponentName`, `ComponentName1`.
 
@@ -888,7 +891,7 @@ Examples: `Component`, `ComponentName`, `ComponentName1`.
 
 `{snake_case}`<br>
 Add `snake_case` validation to your regex.<br>
-The added regex is `((([a-z]|\d)+_)*([a-z]|\d)+)`.
+The added regex is `[a-z0-9]+(?:_[a-z0-9]+)*`.
 
 Examples: `component`, `component_name`, `component_name_1`.
 
@@ -898,7 +901,7 @@ Examples: `component`, `component_name`, `component_name_1`.
 
 `{SNAKE_CASE}`<br>
 Add `SNAKE_CASE` validation to your regex.<br>
-The added regex is `((([A-Z]|\d)+_)*([A-Z]|\d)+)`.
+The added regex is `[A-Z0-9]+(?:_[A-Z0-9]+)*`.
 
 Examples: `COMPONENT`, `COMPONENT_NAME`, `COMPONENT_NAME_1`.
 
@@ -908,7 +911,7 @@ Examples: `COMPONENT`, `COMPONENT_NAME`, `COMPONENT_NAME_1`.
 
 `{kebab-case}`<br>
 Add `kebab-case` validation to your regex.<br>
-The added regex is `((([a-z]|\d)+-)*([a-z]|\d)+)`.
+The added regex is `[a-z0-9]+(?:-[a-z0-9]+)*`.
 
 Examples: `component`, `component-name`, `component-name-1`.
 
@@ -1022,8 +1025,8 @@ You can change the path length limit, adjust the notification mode, choose from 
   "longPathsInfo": {
     "maxLength": 240,
     "countFromSystemRoot": true,
-    "mode": "error"
-  }
+    "mode": "error",
+  },
 }
 ```
 
